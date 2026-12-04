@@ -1,0 +1,22 @@
+name: Tenda SJC - Telegram
+on:
+  schedule:
+    - cron: '0 10 * * *'
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install playwright requests
+      - run: playwright install chromium --with-deps
+      - name: Manhã ou Tarde?
+        run: |
+          HORA=$(date -u +%H)
+          if [ "$HORA" = "10" ]; then python bot_tenda_telegram.py manha; else python bot_tenda_telegram.py tarde; fi
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
