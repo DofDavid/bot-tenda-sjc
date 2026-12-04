@@ -34,14 +34,22 @@ async def buscar_folheto():
         page = await browser.new_page(user_agent="Mozilla/5.0")
         await page.goto(URL, timeout=60000)
         await page.wait_for_timeout(6000)
-        await page.locator("text=Selecione uma cidade").first.click(timeout=10000)
-        await page.wait_for_timeout(1500)
-        await page.locator(f"text={CIDADE}").first.click(timeout=10000)
-        await page.wait_for_timeout(3000)
-        await page.locator("text=Selecione uma loja").first.click(timeout=10000)
-        await page.wait_for_timeout(1500)
-        await page.locator(f"text={LOJA}").nth(1).click(timeout=10000)
-        await page.wait_for_timeout(5000)
+                # Tenta selecionar cidade/loja, mas se não achar, continua mesmo assim
+        try:
+            await page.get_by_text("Selecione uma cidade").first.click(timeout=8000)
+            await page.wait_for_timeout(1500)
+            await page.get_by_text(CIDADE).first.click(timeout=8000)
+            await page.wait_for_timeout(3000)
+        except:
+            print("Cidade já estava selecionada ou botão mudou, continuando...")
+        try:
+            await page.get_by_text("Selecione uma loja").first.click(timeout=8000)
+            await page.wait_for_timeout(1500)
+            await page.get_by_text(LOJA).nth(1).click(timeout=8000)
+            await page.wait_for_timeout(5000)
+        except:
+            print("Loja já estava selecionada ou botão mudou, continuando...")
+        await page.wait_for_timeout(4000)
         texto = await page.inner_text("body")
         try:
             await page.locator("text=Ofertas da Semana").first.click(timeout=8000)
