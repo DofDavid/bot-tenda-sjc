@@ -19,7 +19,7 @@ jobs:
           import requests, re, os
           headers = {'User-Agent': 'Mozilla/5.0'}
           html = ""
-          urls = ["https://www.tendaatacado.com.br/ofertas", "https://www.tendaatacado.com.br/folheto", "https://www.tendaatacado.com.br/"]
+          urls = ["https://www.tendaatacado.com.br/institucional/nossas-ofertas"]
           for url in urls:
               try:
                   r = requests.get(url, headers=headers, timeout=20)
