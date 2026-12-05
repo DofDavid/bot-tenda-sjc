@@ -27,7 +27,6 @@ jobs:
           pdfs = re.findall(r'https?://[^"\']+\.pdf', html)
                     # Ignora sorteio e regulamento, pega só folheto de ofertas
           pdfs = [p for p in pdfs if 'sorteio' not in p.lower() and 'regulamento' not in p.lower()]
-          pdfs = [p for p in pdfs if 'folheto' in p.lower() or 'encarte' in p.lower() or 'oferta' in p.lower() or 'tenda' in p.lower()]
           pdf_url = pdfs[0] if pdfs else None
           print("Todos os PDFs filtrados:", pdfs)
           print("PDF encontrado:", pdf_url)
