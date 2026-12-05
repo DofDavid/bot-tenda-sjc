@@ -14,21 +14,27 @@ jobs:
           import requests, re, json, datetime
           headers = {"User-Agent": "Mozilla/5.0"}
           base = "https://www.tendaatacado.com.br"
-          html = requests.get(base + "/institucional/nossas-ofertas", headers=headers, timeout=30).text
-          jss = list(dict.fromkeys(re.findall(r'(?:src="|"/)(_next/static/[^"]+\.js)', html)))
-          print("Total JS:", len(jss))
-          print("=== CACANDO getAllShopsFlyers ===")
-          for j in jss:
+          build = "FtYgt49BBvQ-40cSOe1TP"
+          man = requests.get(f"{base}/_next/static/{build}/_buildManifest.js", headers=headers, timeout=30).text
+          print("Tamanho manifest:", len(man))
+          # todos os arquivos .js listados no manifest
+          files = list(dict.fromkeys(re.findall(r'"([^"]+\.js)"', man)))
+          print("Total arquivos no manifest:", len(files))
+          print("=== CACANDO DEFINICAO getAllShopsFlyers ===")
+          for f in files:
               try:
-                  js = requests.get(base + "/" + j, headers=headers, timeout=30).text
-                  if "getAllShopsFlyers" in js or "getAllBranchesFromActiveFlyers" in js:
-                      print("ARQUIVO:", j, "tamanho:", len(js))
-                      for m in re.finditer(r"getAllShopsFlyers|getAllBranchesFromActiveFlyers", js):
+                  url = base + "/_next/static/" + f if not f.startswith("http") else f
+                  if f.startswith("chunks/") or f.startswith("static/"):
+                      url = base + "/_next/" + f
+                  js = requests.get(url, headers=headers, timeout=30).text
+                  if "getAllShopsFlyers" in js:
+                      print("ARQUIVO:", f, "tamanho:", len(js))
+                      for m in re.finditer(r"getAllShopsFlyers", js):
                           s = m.start()
-                          print(js[max(0,s-400):s+500].replace("\n"," ")[:900])
+                          print(js[max(0,s-500):s+600].replace("\n"," ")[:1100])
                           print("---")
               except Exception as e:
-                  print("ERRO", j, e)
+                  pass
           print("=== FIM ===")
           dados = {"atualizado_em": datetime.datetime.now().isoformat(), "pdfs": []}
           open("ofertas.json", "w").write(json.dumps(dados, indent=2))
