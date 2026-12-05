@@ -8,26 +8,49 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Instalar Playwright
+        run: |
+          pip install playwright requests
+          playwright install chromium --with-deps
       - name: Rodar Tenda
         run: |
           python3 - << 'PY'
-          import requests, re, json, datetime
-          headers = {"User-Agent": "Mozilla/5.0"}
-          base = "https://www.tendaatacado.com.br"
-          # 1. Tenta pegar cookie da home
-          s = requests.Session()
-          r = s.get(base+"/", headers=headers, timeout=30)
-          print("=== COOKIES DA HOME ===")
-          for c in s.cookies:
-              print(c.name, "=", str(c.value)[:120])
-          # 2. Caca JWT fixo no _app
-          js = requests.get(base+"/_next/static/chunks/pages/_app-64c3c277bf058f25.js", headers=headers, timeout=30).text
-          print("=== JWT NO _app ===")
-          for m in re.finditer(r"eyJ[A-Za-z0-9_\-\.]{20,}", js):
-              print(m.group(0)[:150])
-              print("---")
-          print("=== FIM ===")
-          dados = {"atualizado_em": datetime.datetime.now().isoformat(), "pdfs": []}
+          import json, datetime, requests, re
+          from playwright.sync_api import sync_playwright
+          token = None
+          with sync_playwright() as p:
+              b = p.chromium.launch(headless=True)
+              pg = b.new_page()
+              try:
+                  pg.goto("https://www.tendaatacado.com.br/ofertas", timeout=60000)
+                  pg.wait_for_timeout(8000)
+              except Exception as e:
+                  print("ERRO GOTO:", e)
+              for c in pg.context.cookies():
+                  print("COOKIE:", c["name"], "=", str(c["value"])[:120])
+                  if "auth-token" in c["name"].lower():
+                      token = c["value"]
+              print("TOKEN ACHADO?", bool(token))
+              b.close()
+          pdfs = []
+          if token:
+              try:
+                  import urllib.parse
+                  # token pode ser JSON, tenta extrair access_token
+                  t = token
+                  try:
+                      j = json.loads(urllib.parse.unquote(t))
+                      print("TOKEN JSON KEYS:", list(j.keys()))
+                      t = j.get("access_token", t)
+                  except: pass
+                  print("TOKEN USADO:", str(t)[:40])
+                  h = {"X-Authorization": "Bearer "+str(t), "User-Agent": "Mozilla/5.0"}
+                  r = requests.get("https://api.tendaatacado.com.br/api/stores/flyers?per_page=12&page=1", headers=h, timeout=30)
+                  print("FLYERS STATUS:", r.status_code)
+                  print(r.text[:2000])
+              except Exception as e:
+                  print("ERRO FLYERS:", e)
+          dados = {"atualizado_em": datetime.datetime.now().isoformat(), "pdfs": pdfs}
           open("ofertas.json", "w").write(json.dumps(dados, indent=2))
           PY
       - name: Salvar
