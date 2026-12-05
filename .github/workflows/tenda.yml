@@ -13,27 +13,26 @@ jobs:
           python3 - << 'PY'
           import requests, re, json, datetime
           headers = {"User-Agent": "Mozilla/5.0"}
-          url = "https://www.tendaatacado.com.br/institucional/nossas-ofertas"
-          html = requests.get(url, headers=headers, timeout=30).text
+          base = "https://www.tendaatacado.com.br"
+          html = requests.get(base + "/institucional/nossas-ofertas", headers=headers, timeout=30).text
           print("Tamanho HTML:", len(html))
-          print("=== ACHANDO ARQUIVOS JS ===")
-          jss = list(dict.fromkeys(re.findall(r"https?://[^\s\"']+\.js[^\s\"']*", html)))
-          for j in jss:
-              print("JS:", j[:300])
-          print("=== LENDO JS DE OFERTAS ===")
-          for j in jss:
-              if "ofertas" in j.lower() or "offers" in j.lower():
-                  print("BAIXANDO:", j)
-                  try:
-                      js = requests.get(j, headers=headers, timeout=30).text
-                      print("Tamanho JS:", len(js))
-                      for palavra in ["api", "fetch", "axios", "ofertas", "folheto", "encarte", "tendadrive", "catalogo"]:
-                          for m in re.finditer(palavra, js.lower()):
-                              s = m.start()
-                              print(f"--- {palavra} ---", js[max(0,s-150):s+250].replace("\n"," ")[:400])
-                              break
-                  except Exception as e:
-                      print("ERRO JS:", e)
+          print("=== BUILD ID NEXT ===")
+          m = re.search(r'"buildId":"([^"]+)"', html)
+          print("buildId:", m.group(1) if m else "NAO ACHOU")
+          print("=== TODOS JS (relativos tambem) ===")
+          jss = list(dict.fromkeys(re.findall(r'(?:src="|"/)(_next/static/[^"]+\.js)', html)))
+          for j in jss[:20]:
+              print("JS:", j)
+          print("=== TENTANDO JSON DO NEXT ===")
+          if m:
+              jurl = f"{base}/_next/data/{m.group(1)}/institucional/nossas-ofertas.json"
+              print("URL JSON:", jurl)
+              try:
+                  r = requests.get(jurl, headers=headers, timeout=30)
+                  print("Status JSON:", r.status_code, "Tamanho:", len(r.text))
+                  print(r.text[:2000].replace("\n"," ")[:2000])
+              except Exception as e:
+                  print("ERRO JSON:", e)
           print("=== FIM ===")
           dados = {"atualizado_em": datetime.datetime.now().isoformat(), "pdfs": []}
           open("ofertas.json", "w").write(json.dumps(dados, indent=2))
