@@ -14,30 +14,14 @@ jobs:
           import requests, re, json, datetime
           headers = {"User-Agent": "Mozilla/5.0"}
           base = "https://www.tendaatacado.com.br"
-          build = "FtYgt49BBvQ-40cSOe1TP"
-          man = requests.get(f"{base}/_next/static/{build}/_buildManifest.js", headers=headers, timeout=30).text
-          files = list(dict.fromkeys(re.findall(r'"([^"]+\.js)"', man)))
-          print("Total:", len(files))
-          print("=== CACANDO getAllShopsFlyers ===")
-          for f in files:
-              try:
-                  if f.startswith("http"):
-                      url = f
-                  elif f.startswith("/"):
-                      url = base + f
-                  elif f.startswith("static/"):
-                      url = base + "/_next/" + f
-                  else:
-                      url = base + "/_next/static/" + f
-                  js = requests.get(url, headers=headers, timeout=30).text
-                  if "getAllShopsFlyers" in js and len(js) > 1000 and "DOCTYPE" not in js[:200]:
-                      print("ACHOU EM:", f, "tam:", len(js))
-                      for m in re.finditer(r"getAllShopsFlyers", js):
-                          s = m.start()
-                          print(js[max(0,s-500):s+600].replace("\n"," ")[:1100])
-                          print("---")
-              except Exception as e:
-                  print("ERRO", f, e)
+          url = base + "/_next/static/chunks/pages/_app-64c3c277bf058f25.js"
+          js = requests.get(url, headers=headers, timeout=30).text
+          print("Tamanho:", len(js))
+          print("=== CACANDO STORES ===")
+          for m in re.finditer(r"STORES", js):
+              s = m.start()
+              print(js[max(0,s-400):s+400].replace("\n"," ")[:800])
+              print("---")
           print("=== FIM ===")
           dados = {"atualizado_em": datetime.datetime.now().isoformat(), "pdfs": []}
           open("ofertas.json", "w").write(json.dumps(dados, indent=2))
