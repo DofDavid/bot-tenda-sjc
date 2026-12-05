@@ -17,15 +17,15 @@ jobs:
           html = requests.get(base + "/institucional/nossas-ofertas", headers=headers, timeout=30).text
           jss = list(dict.fromkeys(re.findall(r'(?:src="|"/)(_next/static/[^"]+\.js)', html)))
           print("Total JS:", len(jss))
-          print("=== CACANDO branchsFlyers ===")
+          print("=== CACANDO getAllShopsFlyers ===")
           for j in jss:
               try:
                   js = requests.get(base + "/" + j, headers=headers, timeout=30).text
-                  if "branchsFlyers" in js or "branchFlyers" in js or "/flyer" in js.lower():
+                  if "getAllShopsFlyers" in js or "getAllBranchesFromActiveFlyers" in js:
                       print("ARQUIVO:", j, "tamanho:", len(js))
-                      for m in re.finditer(r"branchsFlyers|branchFlyers|/flyer|flyers", js):
+                      for m in re.finditer(r"getAllShopsFlyers|getAllBranchesFromActiveFlyers", js):
                           s = m.start()
-                          print(js[max(0,s-300):s+400].replace("\n"," ")[:700])
+                          print(js[max(0,s-400):s+500].replace("\n"," ")[:900])
                           print("---")
               except Exception as e:
                   print("ERRO", j, e)
@@ -37,6 +37,7 @@ jobs:
         run: |
           git config user.name "bot"
           git config user.email "bot@bot.com"
+          git pull --rebase
           git add ofertas.json
           git commit -m "atualizar" || echo "sem mudanca"
           git push
