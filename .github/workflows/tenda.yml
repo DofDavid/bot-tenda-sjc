@@ -1,76 +1,46 @@
-name: Tenda 07h - Folheto Completo
+name: Tenda
 
 on:
+  workflow_dispatch:
   schedule:
     - cron: '0 10 * * *'
-  workflow_dispatch:
 
 jobs:
   enviar:
     runs-on: ubuntu-latest
     steps:
-      - name: Baixar e mandar folheto completo
+      - name: Baixar e enviar
         env:
-          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          pip install -q requests pymupdf
+          pip install requests -q
           python3 << 'PY'
-          import requests, fitz, os, re
-
-          BOT = os.environ['BOT_TOKEN']
-          CHAT = os.environ['CHAT_ID']
-
-          # 1. Acha o link do PDF no site do Tenda
+          import requests, re, os
           headers = {'User-Agent': 'Mozilla/5.0'}
-html = ""
-for url in ['https://www.tendaatacado.com.br/ofertas', 'https://www.tendaatacado.com.br/folheto', 'https://www.tendaatacado.com.br/']:
-    try:
-        r = requests.get(url, headers=headers, timeout=20)
-        print("URL:", url, "Status:", r.status_code, "Tamanho:", len(r.text))
-        html += r.text
-    except Exception as e:
-        print("Erro em", url, e)
-print("Tamanho total HTML:", len(html))
-pdfs = re.findall(r'https?://[^"\'\\s]+\\.pdf', html, flags=re.I)
-pdfs = list(dict.fromkeys(pdfs))
-print("Todos os PDFs achados:", pdfs)
-pdfs = [p for p in pdfs if 'sorteio' not in p.lower() and 'regulamento' not in p.lower()]
-pdf_url = pdfs[0] if pdfs else None
-print("Todos os PDFs filtrados:", pdfs)
-print("PDF encontrado:", pdf_url)
-
+          html = ""
+          urls = ["https://www.tendaatacado.com.br/ofertas", "https://www.tendaatacado.com.br/folheto", "https://www.tendaatacado.com.br/"]
+          for url in urls:
+              try:
+                  r = requests.get(url, headers=headers, timeout=20)
+                  print("URL:", url, "Status:", r.status_code, "Tamanho:", len(r.text))
+                  html = html + r.text
+              except Exception as e:
+                  print("Erro em", url, e)
+          print("Tamanho total HTML:", len(html))
+          pdfs = re.findall(r"https?://[^\s\"']+pdf", html, flags=re.I)
+          pdfs = list(dict.fromkeys(pdfs))
+          print("Todos os PDFs achados:", pdfs)
+          pdfs = [p for p in pdfs if 'sorteio' not in p.lower() and 'regulamento' not in p.lower()]
+          print("Todos os PDFs filtrados:", pdfs)
+          pdf_url = pdfs[0] if pdfs else None
+          print("PDF encontrado:", pdf_url)
           if not pdf_url:
               print("Nenhum PDF achado hoje")
               exit(0)
-
-          pdf_bytes = requests.get(pdf_url, headers=headers, timeout=60).content
-          open('folheto-tenda.pdf','wb').write(pdf_bytes)
-
-          # 2. Transforma cada página do PDF em imagem em ALTA qualidade
-          doc = fitz.open('folheto-tenda.pdf')
-          print(f"Total de páginas: {len(doc)}")
-
-          # 3. Manda a mensagem principal
-          msg = "🛒 *TENDA ATACADO - OFERTAS DE HOJE*\n\n📄 Folheto completo abaixo, com todos os preços.\nClica no PDF pra ver com zoom, sem borrar!"
-          requests.post(f'https://api.telegram.org/bot{BOT}/sendMessage',
-              data={'chat_id': CHAT, 'text': msg, 'parse_mode': 'Markdown'})
-
-          # 4. Manda o PDF completo como ARQUIVO (não borra)
-          with open('folheto-tenda.pdf','rb') as f:
-              requests.post(f'https://api.telegram.org/bot{BOT}/sendDocument',
-                  data={'chat_id': CHAT, 'caption': '📄 Folheto completo Tenda - clique para abrir'},
-                  files={'document': ('folheto-tenda.pdf', f)})
-
-          # 5. Manda cada página como ARQUIVO em alta qualidade (pula a capa se for só propaganda)
-          for i, page in enumerate(doc):
-              # 300 dpi = qualidade alta, dá pra ler o preço
-              pix = page.get_pixmap(dpi=250)
-              nome = f'pagina-{i+1}.png'
-              pix.save(nome)
-              with open(nome,'rb') as f:
-                  requests.post(f'https://api.telegram.org/bot{BOT}/sendDocument',
-                      data={'chat_id': CHAT, 'caption': f'Página {i+1} - Tenda'},
-                      files={'document': (nome, f)})
-              print(f"Enviada página {i+1}")
+          print("Baixando PDF...")
+          resp = requests.get(pdf_url, headers=headers, timeout=60)
+          open("folheto.pdf", "wb").write(resp.content)
+          print("Enviando para Telegram...")
+          import subprocess
           PY
