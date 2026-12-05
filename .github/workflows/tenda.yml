@@ -23,13 +23,22 @@ jobs:
 
           # 1. Acha o link do PDF no site do Tenda
           headers = {'User-Agent': 'Mozilla/5.0'}
-          html = requests.get('https://www.tendaatacado.com.br/ofertas', headers=headers, timeout=30).text
-          pdfs = re.findall(r'https?://[^"\']+\.pdf', html)
-                    # Ignora sorteio e regulamento, pega só folheto de ofertas
-          pdfs = [p for p in pdfs if 'sorteio' not in p.lower() and 'regulamento' not in p.lower()]
-          pdf_url = pdfs[0] if pdfs else None
-          print("Todos os PDFs filtrados:", pdfs)
-          print("PDF encontrado:", pdf_url)
+html = ""
+for url in ['https://www.tendaatacado.com.br/ofertas', 'https://www.tendaatacado.com.br/folheto', 'https://www.tendaatacado.com.br/']:
+    try:
+        r = requests.get(url, headers=headers, timeout=20)
+        print("URL:", url, "Status:", r.status_code, "Tamanho:", len(r.text))
+        html += r.text
+    except Exception as e:
+        print("Erro em", url, e)
+print("Tamanho total HTML:", len(html))
+pdfs = re.findall(r'https?://[^"\'\\s]+\\.pdf', html, flags=re.I)
+pdfs = list(dict.fromkeys(pdfs))
+print("Todos os PDFs achados:", pdfs)
+pdfs = [p for p in pdfs if 'sorteio' not in p.lower() and 'regulamento' not in p.lower()]
+pdf_url = pdfs[0] if pdfs else None
+print("Todos os PDFs filtrados:", pdfs)
+print("PDF encontrado:", pdf_url)
 
           if not pdf_url:
               print("Nenhum PDF achado hoje")
