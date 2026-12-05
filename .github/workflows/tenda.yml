@@ -27,7 +27,12 @@ jobs:
                   html = html + r.text
               except Exception as e:
                   print("Erro em", url, e)
-          print("Tamanho total HTML:", len(html))
+          print("=== CACANDO LINKS ESCONDIDOS ===")
+todos = re.findall(r"https?://[^\s\"']+", html)
+for t in todos:
+    if any(k in t.lower() for k in ["oferta", "encarte", "flip", "loja", "cdn", "api", "s3", "amazon", "folheto"]):
+        print("LINK SUSPEITO:", t[:400])
+print("Total de links na pagina:", len(todos))
           pdfs = re.findall(r"https?://[^\s\"']+pdf", html, flags=re.I)
           pdfs = list(dict.fromkeys(pdfs))
           print("Todos os PDFs achados:", pdfs)
