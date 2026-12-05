@@ -2,7 +2,6 @@ name: Tenda SJC - Telegram
 on:
   schedule:
     - cron: '0 10 * * *'
-    - cron: '0 19 * * *'
   workflow_dispatch:
 jobs:
   rodar:
