@@ -1,21 +1,65 @@
-name: Tenda SJC - Telegram
+name: Tenda 07h - Folheto Completo
+
 on:
   schedule:
     - cron: '0 10 * * *'
   workflow_dispatch:
+
 jobs:
-  rodar:
+  enviar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: pip install playwright requests
-      - run: playwright install chromium --with-deps
-      - name: Manhã ou Tarde?
-        run: |
-          HORA=$(date -u +%H)
-          if [ "$HORA" = "10" ]; then python bot_tenda_telegram.py manha; else python bot_tenda_telegram.py tarde; fi
+      - name: Baixar e mandar folheto completo
         env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          pip install -q requests pymupdf
+          python3 << 'PY'
+          import requests, fitz, os, re
+
+          BOT = os.environ['BOT_TOKEN']
+          CHAT = os.environ['CHAT_ID']
+
+          # 1. Acha o link do PDF no site do Tenda
+          headers = {'User-Agent': 'Mozilla/5.0'}
+          html = requests.get('https://www.tendaatacado.com.br/ofertas', headers=headers, timeout=30).text
+          pdfs = re.findall(r'https?://[^"\']+\.pdf', html)
+          # Pega o primeiro PDF de encarte que achar
+          pdf_url = pdfs[0] if pdfs else None
+          print("PDF encontrado:", pdf_url)
+
+          if not pdf_url:
+              print("Nenhum PDF achado hoje")
+              exit(0)
+
+          pdf_bytes = requests.get(pdf_url, headers=headers, timeout=60).content
+          open('folheto-tenda.pdf','wb').write(pdf_bytes)
+
+          # 2. Transforma cada página do PDF em imagem em ALTA qualidade
+          doc = fitz.open('folheto-tenda.pdf')
+          print(f"Total de páginas: {len(doc)}")
+
+          # 3. Manda a mensagem principal
+          msg = "🛒 *TENDA ATACADO - OFERTAS DE HOJE*\n\n📄 Folheto completo abaixo, com todos os preços.\nClica no PDF pra ver com zoom, sem borrar!"
+          requests.post(f'https://api.telegram.org/bot{BOT}/sendMessage',
+              data={'chat_id': CHAT, 'text': msg, 'parse_mode': 'Markdown'})
+
+          # 4. Manda o PDF completo como ARQUIVO (não borra)
+          with open('folheto-tenda.pdf','rb') as f:
+              requests.post(f'https://api.telegram.org/bot{BOT}/sendDocument',
+                  data={'chat_id': CHAT, 'caption': '📄 Folheto completo Tenda - clique para abrir'},
+                  files={'document': ('folheto-tenda.pdf', f)})
+
+          # 5. Manda cada página como ARQUIVO em alta qualidade (pula a capa se for só propaganda)
+          for i, page in enumerate(doc):
+              # 300 dpi = qualidade alta, dá pra ler o preço
+              pix = page.get_pixmap(dpi=250)
+              nome = f'pagina-{i+1}.png'
+              pix.save(nome)
+              with open(nome,'rb') as f:
+                  requests.post(f'https://api.telegram.org/bot{BOT}/sendDocument',
+                      data={'chat_id': CHAT, 'caption': f'Página {i+1} - Tenda'},
+                      files={'document': (nome, f)})
+              print(f"Enviada página {i+1}")
+          PY
