@@ -16,13 +16,13 @@ jobs:
           base = "https://www.tendaatacado.com.br"
           url = base + "/_next/static/chunks/pages/_app-64c3c277bf058f25.js"
           js = requests.get(url, headers=headers, timeout=30).text
-          print("=== CACANDO AUTH_TOKEN ===")
-          for m in re.finditer(r"AUTH_TOKEN|access_token|grant_type|/auth|oauth|/token", js):
-              s = m.start()
-              print(js[max(0,s-200):s+400].replace("\n"," ")[:600])
-              print("---")
-              if s>0 and len(list(re.finditer(r"AUTH_TOKEN", js)))>20:
-                  break
+          print("=== CACANDO LOGIN/AUTH ===")
+          for pat in [r"customers", r"anonymous", r"guest", r"/login", r"sign-in", r"auth/token", r"create.*token"]:
+              print(">> PAT:", pat)
+              for m in list(re.finditer(pat, js))[:3]:
+                  s = m.start()
+                  print(js[max(0,s-250):s+350].replace("\n"," ")[:600])
+                  print("---")
           print("=== FIM ===")
           dados = {"atualizado_em": datetime.datetime.now().isoformat(), "pdfs": []}
           open("ofertas.json", "w").write(json.dumps(dados, indent=2))
