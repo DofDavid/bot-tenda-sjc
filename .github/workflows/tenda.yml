@@ -13,15 +13,20 @@ jobs:
           python3 - << 'PY'
           import requests, re, json, datetime
           headers = {"User-Agent": "Mozilla/5.0"}
-          for pagina in ["/ofertas", "/ofertas-da-semana", "/encartes", "/"]:
-              try:
-                  r = requests.get("https://www.tendaatacado.com.br"+pagina, headers=headers, timeout=30)
-                  pdfs = list(dict.fromkeys(re.findall(r"https://[^\"' ]+\.pdf", r.text)))
-                  print("===", pagina, "STATUS:", r.status_code, "PDFs:", len(pdfs))
-                  for p in pdfs[:20]:
-                      print(p[:300])
-              except Exception as e:
-                  print(pagina, "ERRO", e)
+          base = "https://www.tendaatacado.com.br"
+          # 1. Tenta pegar cookie da home
+          s = requests.Session()
+          r = s.get(base+"/", headers=headers, timeout=30)
+          print("=== COOKIES DA HOME ===")
+          for c in s.cookies:
+              print(c.name, "=", str(c.value)[:120])
+          # 2. Caca JWT fixo no _app
+          js = requests.get(base+"/_next/static/chunks/pages/_app-64c3c277bf058f25.js", headers=headers, timeout=30).text
+          print("=== JWT NO _app ===")
+          for m in re.finditer(r"eyJ[A-Za-z0-9_\-\.]{20,}", js):
+              print(m.group(0)[:150])
+              print("---")
+          print("=== FIM ===")
           dados = {"atualizado_em": datetime.datetime.now().isoformat(), "pdfs": []}
           open("ofertas.json", "w").write(json.dumps(dados, indent=2))
           PY
