@@ -15,24 +15,24 @@ jobs:
           headers = {"User-Agent": "Mozilla/5.0"}
           base = "https://www.tendaatacado.com.br"
           html = requests.get(base + "/institucional/nossas-ofertas", headers=headers, timeout=30).text
-          print("Tamanho HTML:", len(html))
-          print("=== BUILD ID NEXT ===")
-          m = re.search(r'"buildId":"([^"]+)"', html)
-          print("buildId:", m.group(1) if m else "NAO ACHOU")
-          print("=== TODOS JS (relativos tambem) ===")
           jss = list(dict.fromkeys(re.findall(r'(?:src="|"/)(_next/static/[^"]+\.js)', html)))
-          for j in jss[:20]:
-              print("JS:", j)
-          print("=== TENTANDO JSON DO NEXT ===")
-          if m:
-              jurl = f"{base}/_next/data/{m.group(1)}/institucional/nossas-ofertas.json"
-              print("URL JSON:", jurl)
+          print("Total JS:", len(jss))
+          print("=== CACANDO API DENTRO DOS JS ===")
+          for j in jss:
               try:
-                  r = requests.get(jurl, headers=headers, timeout=30)
-                  print("Status JSON:", r.status_code, "Tamanho:", len(r.text))
-                  print(r.text[:2000].replace("\n"," ")[:2000])
+                  js = requests.get(base + "/" + j, headers=headers, timeout=30).text
+                  # procura URLs de api dentro do JS
+                  urls = list(dict.fromkeys(re.findall(r'["\'`](https?://[^"\'` ]+|/api/[^"\'` ]+|/graphql[^"\'` ]*)["\'`]', js)))
+                  urls = [u for u in urls if "api" in u.lower() or "graphql" in u.lower() or "offer" in u.lower() or "folheto" in u.lower() or "encarte" in u.lower()]
+                  if urls:
+                      print("ARQUIVO:", j)
+                      for u in urls[:10]:
+                          print("  API:", u[:400])
+                  # procura palavras chave
+                  if "folheto" in js.lower() or "encarte" in js.lower():
+                      print("ARQUIVO COM FOLHETO/ENCARTE:", j)
               except Exception as e:
-                  print("ERRO JSON:", e)
+                  print("ERRO:", j, e)
           print("=== FIM ===")
           dados = {"atualizado_em": datetime.datetime.now().isoformat(), "pdfs": []}
           open("ofertas.json", "w").write(json.dumps(dados, indent=2))
