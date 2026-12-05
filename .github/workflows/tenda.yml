@@ -12,27 +12,28 @@ jobs:
         run: |
           python3 - << 'PY'
           import requests, re, json, datetime
-          url = "https://www.tendaatacado.com.br/institucional/nossas-ofertas"
           headers = {"User-Agent": "Mozilla/5.0"}
-          r = requests.get(url, headers=headers, timeout=30)
-          html = r.text
-          print("Status:", r.status_code, "Tamanho:", len(html))
-          print("=== CACANDO PALAVRA ENCARTE ===")
-          for palavra in ["encarte", "folheto", "flip", "issuu", "calameo", "epaper", "catalogo", "ofertas-"]:
-              idx = 0
-              achou = 0
-              while True:
-                  idx = html.lower().find(palavra, idx)
-                  if idx == -1 or achou > 5:
-                      break
-                  print(f"--- {palavra} perto de {idx} ---")
-                  print(html[max(0, idx-250):idx+350].replace("\n", " ")[:600])
-                  idx += len(palavra)
-                  achou += 1
-          print("=== CACANDO API ===")
-          apis = re.findall(r"https?://[^\s\"']*(?:api|graphql|vtex|search)[^\s\"']*", html, flags=re.I)
-          for a in list(dict.fromkeys(apis))[:30]:
-              print("API:", a[:500])
+          url = "https://www.tendaatacado.com.br/institucional/nossas-ofertas"
+          html = requests.get(url, headers=headers, timeout=30).text
+          print("Tamanho HTML:", len(html))
+          print("=== ACHANDO ARQUIVOS JS ===")
+          jss = list(dict.fromkeys(re.findall(r"https?://[^\s\"']+\.js[^\s\"']*", html)))
+          for j in jss:
+              print("JS:", j[:300])
+          print("=== LENDO JS DE OFERTAS ===")
+          for j in jss:
+              if "ofertas" in j.lower() or "offers" in j.lower():
+                  print("BAIXANDO:", j)
+                  try:
+                      js = requests.get(j, headers=headers, timeout=30).text
+                      print("Tamanho JS:", len(js))
+                      for palavra in ["api", "fetch", "axios", "ofertas", "folheto", "encarte", "tendadrive", "catalogo"]:
+                          for m in re.finditer(palavra, js.lower()):
+                              s = m.start()
+                              print(f"--- {palavra} ---", js[max(0,s-150):s+250].replace("\n"," ")[:400])
+                              break
+                  except Exception as e:
+                      print("ERRO JS:", e)
           print("=== FIM ===")
           dados = {"atualizado_em": datetime.datetime.now().isoformat(), "pdfs": []}
           open("ofertas.json", "w").write(json.dumps(dados, indent=2))
