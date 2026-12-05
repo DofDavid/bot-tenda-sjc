@@ -13,17 +13,15 @@ jobs:
           python3 - << 'PY'
           import requests, re, json, datetime
           headers = {"User-Agent": "Mozilla/5.0"}
-          base = "https://www.tendaatacado.com.br"
-          url = base + "/_next/static/chunks/pages/_app-64c3c277bf058f25.js"
-          js = requests.get(url, headers=headers, timeout=30).text
-          print("=== CACANDO LOGIN/AUTH ===")
-          for pat in [r"customers", r"anonymous", r"guest", r"/login", r"sign-in", r"auth/token", r"create.*token"]:
-              print(">> PAT:", pat)
-              for m in list(re.finditer(pat, js))[:3]:
-                  s = m.start()
-                  print(js[max(0,s-250):s+350].replace("\n"," ")[:600])
-                  print("---")
-          print("=== FIM ===")
+          for pagina in ["/ofertas", "/ofertas-da-semana", "/encartes", "/"]:
+              try:
+                  r = requests.get("https://www.tendaatacado.com.br"+pagina, headers=headers, timeout=30)
+                  pdfs = list(dict.fromkeys(re.findall(r"https://[^\"' ]+\.pdf", r.text)))
+                  print("===", pagina, "STATUS:", r.status_code, "PDFs:", len(pdfs))
+                  for p in pdfs[:20]:
+                      print(p[:300])
+              except Exception as e:
+                  print(pagina, "ERRO", e)
           dados = {"atualizado_em": datetime.datetime.now().isoformat(), "pdfs": []}
           open("ofertas.json", "w").write(json.dumps(dados, indent=2))
           PY
