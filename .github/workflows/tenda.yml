@@ -1,51 +1,46 @@
 name: Tenda
-
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 10 * * *'
-
+permissions:
+  contents: write
 jobs:
-  enviar:
+  run:
     runs-on: ubuntu-latest
     steps:
-      - name: Baixar e enviar
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - uses: actions/checkout@v4
+      - name: Rodar Tenda
         run: |
-          pip install requests -q
-          python3 << 'PY'
-          import requests, re, os
-          headers = {'User-Agent': 'Mozilla/5.0'}
-          html = ""
+          python3 - << 'PY'
+          import requests, re, json, os, datetime
           urls = ["https://www.tendaatacado.com.br/institucional/nossas-ofertas"]
+          headers = {"User-Agent": "Mozilla/5.0"}
+          todos_pdfs = []
           for url in urls:
               try:
-                  r = requests.get(url, headers=headers, timeout=20)
-                  print("URL:", url, "Status:", r.status_code, "Tamanho:", len(r.text))
-                  html = html + r.text
+                  r = requests.get(url, headers=headers, timeout=30)
+                  html = r.text
+                  print("URL:", url, "Status:", r.status_code)
+                  print("Tamanho total HTML:", len(html))
+                  print("=== CACANDO LINKS ESCONDIDOS ===")
+                  todos = re.findall(r"https?://[^\s\"']+", html)
+                  for t in todos:
+                      if any(k in t.lower() for k in ["oferta", "encarte", "flip", "loja", "cdn", "api", "s3", "amazon", "folheto"]):
+                          print("LINK SUSPEITO:", t[:400])
+                  print("Total de links na pagina:", len(todos))
+                  pdfs = re.findall(r"https?://[^\s\"']+pdf", html, flags=re.I)
+                  print("PDFs nesta pagina:", pdfs)
+                  todos_pdfs.extend(pdfs)
               except Exception as e:
-                  print("Erro em", url, e)
-          print("=== CACANDO LINKS ESCONDIDOS ===")
-todos = re.findall(r"https?://[^\s\"']+", html)
-for t in todos:
-    if any(k in t.lower() for k in ["oferta", "encarte", "flip", "loja", "cdn", "api", "s3", "amazon", "folheto"]):
-        print("LINK SUSPEITO:", t[:400])
-print("Total de links na pagina:", len(todos))
-          pdfs = re.findall(r"https?://[^\s\"']+pdf", html, flags=re.I)
-          pdfs = list(dict.fromkeys(pdfs))
-          print("Todos os PDFs achados:", pdfs)
-          pdfs = [p for p in pdfs if 'sorteio' not in p.lower() and 'regulamento' not in p.lower()]
-          print("Todos os PDFs filtrados:", pdfs)
-          pdf_url = pdfs[0] if pdfs else None
-          print("PDF encontrado:", pdf_url)
-          if not pdf_url:
-              print("Nenhum PDF achado hoje")
-              exit(0)
-          print("Baixando PDF...")
-          resp = requests.get(pdf_url, headers=headers, timeout=60)
-          open("folheto.pdf", "wb").write(resp.content)
-          print("Enviando para Telegram...")
-          import subprocess
+                  print("ERRO em", url, e)
+          print("Todos os PDFs achados:", todos_pdfs)
+          dados = {"atualizado_em": datetime.datetime.now().isoformat(), "pdfs": todos_pdfs}
+          open("ofertas.json", "w").write(json.dumps(dados, indent=2))
+          print("PDF encontrado:", todos_pdfs[0] if todos_pdfs else None)
           PY
+      - name: Salvar
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@bot.com"
+          git add ofertas.json
+          git commit -m "atualizar" || echo "sem mudanca"
+          git push
