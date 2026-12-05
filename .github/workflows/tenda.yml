@@ -11,25 +11,17 @@ jobs:
       - name: Rodar Tenda
         run: |
           python3 - << 'PY'
-          import requests, json, datetime
+          import requests, re, json, datetime
           headers = {"User-Agent": "Mozilla/5.0"}
-          testes = [
-            "https://api.tendaatacado.com.br/stores/flyers?per_page=12&page=1",
-            "https://api.tendaatacado.com.br/api/stores/flyers?per_page=12&page=1",
-            "https://www.tendaatacado.com.br/api/stores/flyers?per_page=12&page=1",
-            "https://api.tendaatacado.com.br/v1/stores/flyers?per_page=12&page=1",
-            "https://api.tendaatacado.com.br/stores/flyers/all-branchs",
-            "https://www.tendaatacado.com.br/stores/flyers?per_page=12&page=1",
-          ]
-          for u in testes:
-              try:
-                  r = requests.get(u, headers=headers, timeout=20)
-                  print("===", u)
-                  print("STATUS:", r.status_code, "TAM:", len(r.text))
-                  print(r.text[:600].replace("\n"," "))
-                  print("")
-              except Exception as e:
-                  print("===", u, "ERRO", e)
+          base = "https://www.tendaatacado.com.br"
+          url = base + "/_next/static/chunks/pages/_app-64c3c277bf058f25.js"
+          js = requests.get(url, headers=headers, timeout=30).text
+          print("=== CACANDO X-Authorization ===")
+          for m in re.finditer(r"X-Authorization", js):
+              s = m.start()
+              print(js[max(0,s-400):s+600].replace("\n"," ")[:1000])
+              print("---")
+          print("=== FIM ===")
           dados = {"atualizado_em": datetime.datetime.now().isoformat(), "pdfs": []}
           open("ofertas.json", "w").write(json.dumps(dados, indent=2))
           PY
