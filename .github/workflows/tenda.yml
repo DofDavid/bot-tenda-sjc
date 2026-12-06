@@ -8,30 +8,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Achar token no JS do site
+      - name: Instalar Playwright
+        run: |
+          pip install playwright
+          playwright install chromium --with-deps
+      - name: Abrir site como gente
         run: |
           python3 - << 'PY'
-          import re, requests, json
-          s = requests.Session()
-          s.headers.update({"User-Agent":"Mozilla/5.0"})
-          html = s.get("https://www.tendaatacado.com.br/", timeout=30).text
-          scripts = re.findall(r'src="([^"]+\.js[^"]*)"', html)
-          print("ACHOU", len(scripts), "scripts")
-          out = [f"Scripts: {len(scripts)}"]
-          for src in scripts[:25]:
-              url = src if src.startswith("http") else "https://www.tendaatacado.com.br" + src
-              try:
-                  js = s.get(url, timeout=30).text
-                  # procura perto de Authorization
-                  for m in re.finditer(r".{0,120}Authorization.{0,120}", js):
-                      out.append(f"SCRIPT: {url}\nTRECHO: {m.group(0)[:300]}\n=====\n")
-                  for m in re.finditer(r".{0,80}api\.tendaatacado.{0,120}", js):
-                      out.append(f"SCRIPT: {url}\nAPI: {m.group(0)[:300]}\n=====\n")
-                  for m in re.finditer(r".{0,80}/stores.{0,120}", js):
-                      out.append(f"SCRIPT: {url}\nSTORES: {m.group(0)[:300]}\n=====\n")
-              except Exception as e:
-                  out.append(f"ERRO {url}: {e}")
-          open("debug.txt","w").write("\n".join(out)[:15000] if out else "NADA ACHADO")
+          from playwright.sync_api import sync_playwright
+          import re
+          urls = [
+            "https://www.tendaatacado.com.br/categoria/acougue",
+            "https://www.tendaatacado.com.br/busca?q=carne",
+            "https://www.tendaatacado.com.br/busca?q=acougue",
+            "https://www.tendaatacado.com.br/",
+          ]
+          out = []
+          with sync_playwright() as p:
+              b = p.chromium.launch(headless=True)
+              pg = b.new_page()
+              for url in urls:
+                  try:
+                      pg.goto(url, timeout=60000)
+                      pg.wait_for_timeout(8000)
+                      txt = pg.inner_text("body")[:4000]
+                      out.append(f"URL: {url}\nTITULO: {pg.title()}\nTEXTO:\n{txt}\n======\n")
+                  except Exception as e:
+                      out.append(f"URL: {url} ERRO: {e}\n")
+              b.close()
+          open("debug.txt","w").write("\n".join(out))
           open("ofertas.json","w").write('{"pdfs":[]}')
           PY
       - name: Salvar
