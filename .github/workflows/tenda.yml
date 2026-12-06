@@ -13,7 +13,7 @@ jobs:
       - name: Instalar navegador
         run: playwright install chromium --with-deps
       - name: Rodar robo Tenda
-        run: python robo_tenda.py
+        run: python robo_tenda.py || python .github/workflows/robo_tenda.py
       - name: Salvar resultado
         uses: actions/upload-artifact@v4
         with:
