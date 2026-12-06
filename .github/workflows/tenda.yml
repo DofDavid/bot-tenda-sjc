@@ -1,4 +1,4 @@
-name: Tenda
+name: Tenda Acougue
 on:
   workflow_dispatch:
 permissions:
@@ -10,47 +10,50 @@ jobs:
       - uses: actions/checkout@v4
       - name: Instalar Playwright
         run: |
-          pip install playwright requests
+          pip install playwright
           playwright install chromium --with-deps
-      - name: Rodar Tenda
+      - name: Testar Acougue com CEP
         run: |
           python3 - << 'PY'
-          import json, datetime, requests, re
+          import json, datetime, re
           from playwright.sync_api import sync_playwright
-          token = None
+          CEP = "12227791"
+          produtos = []
           with sync_playwright() as p:
               b = p.chromium.launch(headless=True)
               pg = b.new_page()
+              def on_req(req):
+                  if "api" in req.url and ("product" in req.url or "search" in req.url or "category" in req.url):
+                      print("API:", req.url[:400])
+              pg.on("request", on_req)
               try:
-                  pg.goto("https://www.tendaatacado.com.br/ofertas", timeout=60000)
-                  pg.wait_for_timeout(8000)
-              except Exception as e:
-                  print("ERRO GOTO:", e)
-              for c in pg.context.cookies():
-                  print("COOKIE:", c["name"], "=", str(c["value"])[:120])
-                  if "auth-token" in c["name"].lower():
-                      token = c["value"]
-              print("TOKEN ACHADO?", bool(token))
-              b.close()
-          pdfs = []
-          if token:
-              try:
-                  import urllib.parse
-                  # token pode ser JSON, tenta extrair access_token
-                  t = token
+                  pg.goto("https://www.tendaatacado.com.br/carnes-aves-e-peixes/carne-bovina", timeout=60000)
+                  pg.wait_for_timeout(5000)
+                  # tenta achar campo de CEP e preencher
                   try:
-                      j = json.loads(urllib.parse.unquote(t))
-                      print("TOKEN JSON KEYS:", list(j.keys()))
-                      t = j.get("access_token", t)
-                  except: pass
-                  print("TOKEN USADO:", str(t)[:40])
-                  h = {"X-Authorization": "Bearer "+str(t), "User-Agent": "Mozilla/5.0"}
-                  r = requests.get("https://api.tendaatacado.com.br/api/stores/flyers?per_page=12&page=1", headers=h, timeout=30)
-                  print("FLYERS STATUS:", r.status_code)
-                  print(r.text[:2000])
+                      campo = pg.locator('input[placeholder*="CEP" i], input[name*="cep" i], input[id*="cep" i]').first
+                      if campo.count() > 0:
+                          print("ACHOU CAMPO CEP, preenchendo...")
+                          campo.fill(CEP)
+                          pg.keyboard.press("Enter")
+                          pg.wait_for_timeout(8000)
+                      else:
+                          print("Nao achou campo CEP na pagina inicial")
+                  except Exception as e:
+                      print("ERRO CEP:", e)
+                  pg.wait_for_timeout(5000)
+                  dados = pg.evaluate("""() => {
+                    const textos = Array.from(document.querySelectorAll('*')).map(e => e.innerText || '').filter(t => t.includes('R$') && t.length < 300);
+                    return [...new Set(textos)].slice(0, 60);
+                  }""")
+                  print("=== PRODUTOS ACHADOS ===")
+                  for t in dados:
+                      print(t.replace(chr(10),' | ')[:250])
+                      print("---")
               except Exception as e:
-                  print("ERRO FLYERS:", e)
-          dados = {"atualizado_em": datetime.datetime.now().isoformat(), "pdfs": pdfs}
+                  print("ERRO GERAL:", e)
+              b.close()
+          dados = {"atualizado_em": datetime.datetime.now().isoformat(), "pdfs": []}
           open("ofertas.json", "w").write(json.dumps(dados, indent=2))
           PY
       - name: Salvar
