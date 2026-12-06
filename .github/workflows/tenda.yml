@@ -12,38 +12,47 @@ jobs:
         run: |
           pip install playwright
           playwright install chromium --with-deps
-      - name: Abrir site como gente
+      - name: Buscar açougue
         run: |
           python3 - << 'PY'
           from playwright.sync_api import sync_playwright
-          import re
-          urls = [
-            "https://www.tendaatacado.com.br/categoria/acougue",
-            "https://www.tendaatacado.com.br/busca?q=carne",
-            "https://www.tendaatacado.com.br/busca?q=acougue",
-            "https://www.tendaatacado.com.br/",
-          ]
-          out = []
+          import re, json, urllib.parse
+          buscas = ["carne", "frango", "costela", "contrafilé", "alcatra", "picanha", "linguiça", "peixe", "pernil", "acém"]
+          produtos = []
+          vistos = set()
           with sync_playwright() as p:
               b = p.chromium.launch(headless=True)
               pg = b.new_page()
-              for url in urls:
+              for termo in buscas:
+                  url = f"https://www.tendaatacado.com.br/busca?q={urllib.parse.quote(termo)}"
                   try:
                       pg.goto(url, timeout=60000)
-                      pg.wait_for_timeout(8000)
-                      txt = pg.inner_text("body")[:4000]
-                      out.append(f"URL: {url}\nTITULO: {pg.title()}\nTEXTO:\n{txt}\n======\n")
+                      pg.wait_for_timeout(6000)
+                      txt = pg.inner_text("body")
+                      # cada produto aparece como: NOME \n Vendido por: Tenda \n R$ XX,XX
+                      blocos = re.split(r"Adicionar", txt)
+                      for bl in blocos:
+                          m = re.search(r"([A-ZÀ-Ú][^\n]{5,90})\nVendido por: Tenda\s*\nR\$\s*([\d\.,]+)", bl)
+                          if m:
+                              nome = m.group(1).strip()
+                              preco = m.group(2).strip()
+                              if nome not in vistos and len(nome) > 5 and "R$" not in nome:
+                                  vistos.add(nome)
+                                  produtos.append({"nome": nome, "preco": f"R$ {preco}", "busca": termo})
                   except Exception as e:
-                      out.append(f"URL: {url} ERRO: {e}\n")
+                      print(f"ERRO {termo}: {e}")
               b.close()
-          open("debug.txt","w").write("\n".join(out))
-          open("ofertas.json","w").write('{"pdfs":[]}')
+          print(f"ACHOU {len(produtos)} produtos")
+          # salva no formato que seu app ja usa
+          out = {"pdfs": [{"titulo": f"Açougue Tenda - {len(produtos)} ofertas", "produtos": produtos}], "produtos": produtos}
+          open("ofertas.json","w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, indent=2))
+          open("debug.txt","w", encoding="utf-8").write(f"Total: {len(produtos)}\n" + "\n".join([f"{x['nome']} - {x['preco']}" for x in produtos[:100]]))
           PY
       - name: Salvar
         run: |
           git config user.name "bot"
           git config user.email "bot@bot.com"
-          git add debug.txt ofertas.json
-          git commit -m "debug" || echo "sem mudanca"
+          git add ofertas.json debug.txt
+          git commit -m "acougue" || echo "sem mudanca"
           git pull --rebase
           git push
