@@ -8,29 +8,46 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Testar API Loja por CEP
+      - name: Instalar Playwright
+        run: |
+          pip install playwright
+          playwright install chromium --with-deps
+      - name: Testar API de dentro do navegador
         run: |
           python3 - << 'PY'
-          import requests, json
-          CEP = "12227791"
-          urls = [
-              f"https://api.tendaatacado.com.br/api/stores?cep={CEP}",
-              f"https://api.tendaatacado.com.br/api/stores?zipcode={CEP}",
-              f"https://api.tendaatacado.com.br/api/stores/nearby?cep={CEP}",
-              f"https://www.tendaatacado.com.br/api/stores?cep={CEP}",
-              f"https://api.tendaatacado.com.br/api/stores",
-          ]
+          from playwright.sync_api import sync_playwright
           out = []
-          for u in urls:
-              try:
-                  r = requests.get(u, timeout=20, headers={"User-Agent":"Mozilla/5.0"})
-                  out.append(f"URL: {u}\nStatus: {r.status_code}\nResposta: {r.text[:2000]}\n---\n")
-                  print(f"OK {u} -> {r.status_code}")
-              except Exception as e:
-                  out.append(f"URL: {u}\nERRO: {e}\n---\n")
-                  print(f"ERRO {u}: {e}")
+          with sync_playwright() as p:
+              b = p.chromium.launch(headless=True)
+              pg = b.new_page()
+              # guarda os headers que o site usa
+              def on_req(req):
+                  if "api.tendaatacado" in req.url:
+                      out.append(f"REQ: {req.url[:300]}\nHEADERS: {dict(req.headers)}\n---\n")
+              pg.on("request", on_req)
+              pg.goto("https://www.tendaatacado.com.br/", timeout=60000)
+              pg.wait_for_timeout(8000)
+              # tenta chamar a API de dentro da pagina, usando o token do proprio site
+              res = pg.evaluate("""async () => {
+                const testes = [
+                  '/api/stores?cep=12227791',
+                  'https://api.tendaatacado.com.br/api/stores?cep=12227791',
+                  'https://api.tendaatacado.com.br/api/stores',
+                ];
+                let r = '';
+                for (const u of testes) {
+                  try {
+                    const resp = await fetch(u);
+                    const txt = await resp.text();
+                    r += 'URL: ' + u + ' STATUS: ' + resp.status + ' RESP: ' + txt.slice(0,1500) + '\\n---\\n';
+                  } catch(e) { r += 'URL: ' + u + ' ERRO: ' + e.message + '\\n'; }
+                }
+                return r;
+              }""")
+              out.append("=== FETCH DENTRO DA PAGINA ===\n" + res)
+              b.close()
           open("debug.txt","w").write("\n".join(out))
-          open("ofertas.json","w").write(json.dumps({"atualizado_em":"teste","pdfs":[]}))
+          open("ofertas.json","w").write('{"pdfs":[]}')
           PY
       - name: Salvar
         run: |
