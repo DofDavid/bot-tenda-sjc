@@ -1,24 +1,50 @@
-name: Tenda
+# robo_tenda.py
+from playwright.sync_api import sync_playwright
+import json, time, re
 
-on:
-  workflow_dispatch:
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True)
+    page = browser.new_page()
+    page.goto("https://www.tendadelivery.com.br", timeout=60000)
+    time.sleep(3)
 
-jobs:
-  scrape:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Instalar dependencias
-        run: pip install playwright
-      - name: Instalar navegador
-        run: playwright install chromium --with-deps
-      - name: Rodar robo Tenda
-        run: python robo_tenda.py
-      - name: Salvar resultado
-        uses: actions/upload-artifact@v4
-        with:
-          name: ofertas-tenda
-          path: ofertas.json
+    # CEP SJC - ajuste se precisar
+    try:
+        page.get_by_placeholder("CEP").fill("12227-781")
+        page.keyboard.press("Enter")
+        time.sleep(3)
+    except:
+        pass
+
+    # Busca 3 tracos para listar tudo
+    try:
+        page.get_by_placeholder("Buscar").fill("---")
+        page.keyboard.press("Enter")
+        time.sleep(3)
+    except:
+        pass
+
+    # Rolar para carregar tudo
+    for _ in range(30):
+        page.mouse.wheel(0, 2000)
+        time.sleep(1)
+
+    html = page.content()
+    # Pega nome + preco que aparecem na pagina
+    produtos = []
+    for m in re.finditer(r'([A-Z][^<>]{3,80}).*?R\$\s*([\d.,]+)', html):
+        produtos.append({"nome": m.group(1).strip(), "preco": "R$ " + m.group(2)})
+
+    # Tirar duplicados
+    vistos = set()
+    final = []
+    for prod in produtos:
+        if prod["nome"] not in vistos:
+            vistos.add(prod["nome"])
+            final.append(prod)
+
+    with open("ofertas.json", "w", encoding="utf-8") as f:
+        json.dump(final, f, ensure_ascii=False, indent=2)
+
+    print(f"Total: {len(final)} produtos salvos")
+    browser.close()
