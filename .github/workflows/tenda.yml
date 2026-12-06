@@ -8,45 +8,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Instalar Playwright
-        run: |
-          pip install playwright
-          playwright install chromium --with-deps
-      - name: Testar API de dentro do navegador
+      - name: Achar token no JS do site
         run: |
           python3 - << 'PY'
-          from playwright.sync_api import sync_playwright
-          out = []
-          with sync_playwright() as p:
-              b = p.chromium.launch(headless=True)
-              pg = b.new_page()
-              # guarda os headers que o site usa
-              def on_req(req):
-                  if "api.tendaatacado" in req.url:
-                      out.append(f"REQ: {req.url[:300]}\nHEADERS: {dict(req.headers)}\n---\n")
-              pg.on("request", on_req)
-              pg.goto("https://www.tendaatacado.com.br/", timeout=60000)
-              pg.wait_for_timeout(8000)
-              # tenta chamar a API de dentro da pagina, usando o token do proprio site
-              res = pg.evaluate("""async () => {
-                const testes = [
-                  '/api/stores?cep=12227791',
-                  'https://api.tendaatacado.com.br/api/stores?cep=12227791',
-                  'https://api.tendaatacado.com.br/api/stores',
-                ];
-                let r = '';
-                for (const u of testes) {
-                  try {
-                    const resp = await fetch(u);
-                    const txt = await resp.text();
-                    r += 'URL: ' + u + ' STATUS: ' + resp.status + ' RESP: ' + txt.slice(0,1500) + '\\n---\\n';
-                  } catch(e) { r += 'URL: ' + u + ' ERRO: ' + e.message + '\\n'; }
-                }
-                return r;
-              }""")
-              out.append("=== FETCH DENTRO DA PAGINA ===\n" + res)
-              b.close()
-          open("debug.txt","w").write("\n".join(out))
+          import re, requests, json
+          s = requests.Session()
+          s.headers.update({"User-Agent":"Mozilla/5.0"})
+          html = s.get("https://www.tendaatacado.com.br/", timeout=30).text
+          scripts = re.findall(r'src="([^"]+\.js[^"]*)"', html)
+          print("ACHOU", len(scripts), "scripts")
+          out = [f"Scripts: {len(scripts)}"]
+          for src in scripts[:25]:
+              url = src if src.startswith("http") else "https://www.tendaatacado.com.br" + src
+              try:
+                  js = s.get(url, timeout=30).text
+                  # procura perto de Authorization
+                  for m in re.finditer(r".{0,120}Authorization.{0,120}", js):
+                      out.append(f"SCRIPT: {url}\nTRECHO: {m.group(0)[:300]}\n=====\n")
+                  for m in re.finditer(r".{0,80}api\.tendaatacado.{0,120}", js):
+                      out.append(f"SCRIPT: {url}\nAPI: {m.group(0)[:300]}\n=====\n")
+                  for m in re.finditer(r".{0,80}/stores.{0,120}", js):
+                      out.append(f"SCRIPT: {url}\nSTORES: {m.group(0)[:300]}\n=====\n")
+              except Exception as e:
+                  out.append(f"ERRO {url}: {e}")
+          open("debug.txt","w").write("\n".join(out)[:15000] if out else "NADA ACHADO")
           open("ofertas.json","w").write('{"pdfs":[]}')
           PY
       - name: Salvar
