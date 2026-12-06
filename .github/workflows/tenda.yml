@@ -1,21 +1,58 @@
-name: Tenda
-"on": [workflow_dispatch]
+name: Tenda Acougue
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
 jobs:
-  scrape:
+  run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Instalar dependencias
-        run: pip install playwright
-      - name: Instalar navegador
-        run: playwright install chromium --with-deps
-      - name: Rodar robo Tenda
-        run: python robo_tenda.py || python .github/workflows/robo_tenda.py
-      - name: Salvar resultado
-        uses: actions/upload-artifact@v4
-        with:
-          name: ofertas-tenda
-          path: ofertas.json
+      - name: Instalar Playwright
+        run: |
+          pip install playwright
+          playwright install chromium --with-deps
+      - name: Buscar açougue
+        run: |
+          python3 - << 'PY'
+          from playwright.sync_api import sync_playwright
+          import re, json, urllib.parse
+          buscas = ["carne", "frango", "costela", "contrafilé", "alcatra", "picanha", "linguiça", "peixe", "pernil", "acém"]
+          produtos = []
+          vistos = set()
+          with sync_playwright() as p:
+              b = p.chromium.launch(headless=True)
+              pg = b.new_page()
+              for termo in buscas:
+                  url = f"https://www.tendaatacado.com.br/busca?q={urllib.parse.quote(termo)}"
+                  try:
+                      pg.goto(url, timeout=60000)
+                      pg.wait_for_timeout(6000)
+                      txt = pg.inner_text("body")
+                      # cada produto aparece como: NOME \n Vendido por: Tenda \n R$ XX,XX
+                      blocos = re.split(r"Adicionar", txt)
+                      for bl in blocos:
+                          m = re.search(r"([A-ZÀ-Ú][^\n]{5,90})\nVendido por: Tenda\s*\nR\$\s*([\d\.,]+)", bl)
+                          if m:
+                              nome = m.group(1).strip()
+                              preco = m.group(2).strip()
+                              if nome not in vistos and len(nome) > 5 and "R$" not in nome:
+                                  vistos.add(nome)
+                                  produtos.append({"nome": nome, "preco": f"R$ {preco}", "busca": termo})
+                  except Exception as e:
+                      print(f"ERRO {termo}: {e}")
+              b.close()
+          print(f"ACHOU {len(produtos)} produtos")
+          # salva no formato que seu app ja usa
+          out = {"pdfs": [{"titulo": f"Açougue Tenda - {len(produtos)} ofertas", "produtos": produtos}], "produtos": produtos}
+          open("ofertas.json","w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, indent=2))
+          open("debug.txt","w", encoding="utf-8").write(f"Total: {len(produtos)}\n" + "\n".join([f"{x['nome']} - {x['preco']}" for x in produtos[:100]]))
+          PY
+      - name: Salvar
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@bot.com"
+          git add ofertas.json debug.txt
+          git commit -m "acougue" || echo "sem mudanca"
+          git pull --rebase
+          git push
