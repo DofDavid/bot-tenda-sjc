@@ -1,53 +1,24 @@
-# robo_atacadao.py
-from playwright.sync_api import sync_playwright
-import json, time, re
+name: Tenda
 
-CEP = "12227-781"
-LOJA = "SJ Campos Shopping"
+on:
+  workflow_dispatch:
 
-with sync_playwright() as p:
-    browser = p.chromium.launch(headless=True)
-    page = browser.new_page()
-    page.goto("https://www.atacadao.com.br", timeout=60000)
-
-    # 1. CEP
-    page.get_by_placeholder("CEP").fill(CEP)
-    page.keyboard.press("Enter")
-    time.sleep(3)
-
-    # 2. Escolher loja Vale Sul / SJ Campos Shopping
-    page.get_by_text(LOJA).first.click()
-    time.sleep(2)
-
-    # 3. Retirar na loja
-    page.get_by_text("Retirar na loja").first.click()
-    time.sleep(2)
-
-    # 4. Buscar 3 traços pra listar tudo
-    page.get_by_placeholder("Buscar").fill("---")
-    page.keyboard.press("Enter")
-    time.sleep(3)
-
-    # 5. Categoria carne, aves e peixes
-    page.get_by_text("Carne, Aves e Peixes").first.click()
-    time.sleep(3)
-
-    # 6. Rolar até carregar os 245
-    for _ in range(30):
-        page.mouse.wheel(0, 2000)
-        time.sleep(1)
-
-    # 7. Extrair
-    produtos = page.evaluate("""() => {
-        return [...document.querySelectorAll('[class*=product], [class*=card]')].map(el => {
-            const texto = el.innerText;
-            const preco = texto.match(/R\\$\\s[\\d.,]+/);
-            return { nome: texto.split('\\n')[0], preco: preco ? preco[0] : '' };
-        }).filter(p => p.preco);
-    }""")
-
-    with open("ofertas_atacadao.json", "w", encoding="utf-8") as f:
-        json.dump(produtos, f, ensure_ascii=False, indent=2)
-
-    print(f"Total: {len(produtos)} produtos salvos em ofertas_atacadao.json")
-    browser.close()
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar dependencias
+        run: pip install playwright
+      - name: Instalar navegador
+        run: playwright install chromium --with-deps
+      - name: Rodar robo Tenda
+        run: python robo_tenda.py
+      - name: Salvar resultado
+        uses: actions/upload-artifact@v4
+        with:
+          name: ofertas-tenda
+          path: ofertas.json
