@@ -8,55 +8,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Instalar Playwright
-        run: |
-          pip install playwright
-          playwright install chromium --with-deps
-      - name: Testar Acougue com CEP
+      - name: Testar API Loja por CEP
         run: |
           python3 - << 'PY'
-          import json, datetime
-          from playwright.sync_api import sync_playwright
+          import requests, json
           CEP = "12227791"
-          with sync_playwright() as p:
-              b = p.chromium.launch(headless=True)
-              pg = b.new_page()
+          urls = [
+              f"https://api.tendaatacado.com.br/api/stores?cep={CEP}",
+              f"https://api.tendaatacado.com.br/api/stores?zipcode={CEP}",
+              f"https://api.tendaatacado.com.br/api/stores/nearby?cep={CEP}",
+              f"https://www.tendaatacado.com.br/api/stores?cep={CEP}",
+              f"https://api.tendaatacado.com.br/api/stores",
+          ]
+          out = []
+          for u in urls:
               try:
-                  pg.goto("https://www.tendaatacado.com.br/", timeout=60000)
-                  pg.wait_for_timeout(5000)
-                  campo = pg.locator('input[placeholder*="CEP" i], input[name*="cep" i], input[id*="cep" i]').first
-                  campo.fill(CEP)
-                  pg.wait_for_timeout(3000)
-                  print("=== BOTOES QUE APARECERAM APOS DIGITAR CEP ===")
-                  botoes = pg.evaluate("""() => Array.from(document.querySelectorAll('button, a, li, [role=option]')).map(e => (e.innerText||'').trim()).filter(t => t && t.length < 200).slice(0,80)""")
-                  for x in botoes:
-                      print("BOTAO:", x.replace(chr(10),' | ')[:200])
-                  print("=== LOCALSTORAGE ===")
-                  print(pg.evaluate("() => JSON.stringify(Object.entries(localStorage)).slice(0,2000)"))
-                  print("=== COOKIES ===")
-                  print(pg.evaluate("() => document.cookie.slice(0,1000)"))
-                  # tenta clicar em algo com Sao Jose / 12227 / Entregar / Selecionar
-                  try:
-                      alvo = pg.locator('text=/São José|12227|Entregar|Selecionar|Usar este|Confirmar/i').first
-                      print("ALVO PRA CLICAR:", alvo.count(), alvo.inner_text()[:200] if alvo.count()>0 else "")
-                      if alvo.count() > 0:
-                          alvo.click(timeout=5000)
-                          pg.wait_for_timeout(8000)
-                          print("CLICOU NO ENDERECO")
-                          print(pg.evaluate("() => document.body.innerText.slice(0,2000)"))
-                  except Exception as e:
-                      print("ERRO AO CLICAR ENDERECO:", e)
+                  r = requests.get(u, timeout=20, headers={"User-Agent":"Mozilla/5.0"})
+                  out.append(f"URL: {u}\nStatus: {r.status_code}\nResposta: {r.text[:2000]}\n---\n")
+                  print(f"OK {u} -> {r.status_code}")
               except Exception as e:
-                  print("ERRO GERAL:", e)
-              b.close()
-          dados = {"atualizado_em": datetime.datetime.now().isoformat(), "pdfs": []}
-          open("ofertas.json", "w").write(json.dumps(dados, indent=2))
+                  out.append(f"URL: {u}\nERRO: {e}\n---\n")
+                  print(f"ERRO {u}: {e}")
+          open("debug.txt","w").write("\n".join(out))
+          open("ofertas.json","w").write(json.dumps({"atualizado_em":"teste","pdfs":[]}))
           PY
       - name: Salvar
         run: |
           git config user.name "bot"
           git config user.email "bot@bot.com"
-          git add ofertas.json
-          git commit -m "atualizar" || echo "sem mudanca"
+          git add debug.txt ofertas.json
+          git commit -m "debug" || echo "sem mudanca"
           git pull --rebase
           git push
