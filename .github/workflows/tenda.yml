@@ -15,41 +15,39 @@ jobs:
       - name: Testar Acougue com CEP
         run: |
           python3 - << 'PY'
-          import json, datetime, re
+          import json, datetime
           from playwright.sync_api import sync_playwright
           CEP = "12227791"
-          produtos = []
           with sync_playwright() as p:
               b = p.chromium.launch(headless=True)
               pg = b.new_page()
               def on_req(req):
-                  if "api" in req.url and ("product" in req.url or "search" in req.url or "category" in req.url):
+                  if "tendaatacado" in req.url and "api" in req.url:
                       print("API:", req.url[:400])
               pg.on("request", on_req)
               try:
-                  pg.goto("https://www.tendaatacado.com.br/carnes-aves-e-peixes/carne-bovina", timeout=60000)
+                  pg.goto("https://www.tendaatacado.com.br/", timeout=60000)
                   pg.wait_for_timeout(5000)
-                  # tenta achar campo de CEP e preencher
-                  try:
-                      campo = pg.locator('input[placeholder*="CEP" i], input[name*="cep" i], input[id*="cep" i]').first
-                      if campo.count() > 0:
-                          print("ACHOU CAMPO CEP, preenchendo...")
-                          campo.fill(CEP)
+                  campo = pg.locator('input[placeholder*="CEP" i], input[name*="cep" i], input[id*="cep" i]').first
+                  print("CAMPO CEP:", campo.count())
+                  if campo.count() > 0:
+                      campo.fill(CEP)
+                      pg.wait_for_timeout(2000)
+                      # tenta clicar no botao de buscar/confirmar perto do campo
+                      try:
+                          pg.locator('button:has-text("Buscar"), button:has-text("OK"), button:has-text("Confirmar"), button:has-text("Continuar")').first.click(timeout=5000)
+                          print("CLICOU BOTAO CEP")
+                      except Exception as e:
+                          print("SEM BOTAO, deu Enter:", e)
                           pg.keyboard.press("Enter")
-                          pg.wait_for_timeout(8000)
-                      else:
-                          print("Nao achou campo CEP na pagina inicial")
-                  except Exception as e:
-                      print("ERRO CEP:", e)
-                  pg.wait_for_timeout(5000)
-                  dados = pg.evaluate("""() => {
-                    const textos = Array.from(document.querySelectorAll('*')).map(e => e.innerText || '').filter(t => t.includes('R$') && t.length < 300);
-                    return [...new Set(textos)].slice(0, 60);
-                  }""")
-                  print("=== PRODUTOS ACHADOS ===")
-                  for t in dados:
-                      print(t.replace(chr(10),' | ')[:250])
-                      print("---")
+                      pg.wait_for_timeout(10000)
+                      print("=== TEXTO APOS CEP ===")
+                      print(pg.evaluate("() => document.body.innerText.slice(0,2000)"))
+                  # agora vai pra carne bovina
+                  pg.goto("https://www.tendaatacado.com.br/carnes-aves-e-peixes/carne-bovina", timeout=60000)
+                  pg.wait_for_timeout(10000)
+                  print("=== TEXTO CARNE BOVINA ===")
+                  print(pg.evaluate("() => document.body.innerText.slice(0,4000)"))
               except Exception as e:
                   print("ERRO GERAL:", e)
               b.close()
