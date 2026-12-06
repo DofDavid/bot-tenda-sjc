@@ -1,1 +1,1581 @@
-{"pdfs":[]}
+{
+  "pdfs": [
+    {
+      "titulo": "Açougue Tenda - 157 ofertas",
+      "produtos": [
+        {
+          "nome": "Carne moída congelada Friboi 500g",
+          "preco": "R$ 14,99",
+          "busca": "carne"
+        },
+        {
+          "nome": "Carne Suína Salgada Vog 500g",
+          "preco": "R$ 14,80",
+          "busca": "carne"
+        },
+        {
+          "nome": "Carne Moída Bovina Congelada Brasa 500g",
+          "preco": "R$ 16,90",
+          "busca": "carne"
+        },
+        {
+          "nome": "Carne Moída Bovina Congelada Chuletão 1kg",
+          "preco": "R$ 19,90",
+          "busca": "carne"
+        },
+        {
+          "nome": "Carne Bovina Resfriada Rabo Bandeja 600g",
+          "preco": "R$ 26,21",
+          "busca": "carne"
+        },
+        {
+          "nome": "Carne Suína Moída Congelada Pamplona 500g",
+          "preco": "R$ 9,99",
+          "busca": "carne"
+        },
+        {
+          "nome": "Carne Bovina Resfriada Fígado fatiado Bandeja 400g",
+          "preco": "R$ 8,16",
+          "busca": "carne"
+        },
+        {
+          "nome": "Carne Bovina Resfriada Bucho em Tiras Bandeja 400g",
+          "preco": "R$ 10,56",
+          "busca": "carne"
+        },
+        {
+          "nome": "Carne Bovina Resfriada Mocotó Fatiado Bandeja 400g",
+          "preco": "R$ 6,72",
+          "busca": "carne"
+        },
+        {
+          "nome": "Carne Bovina Resfriada File Mignon Pedaço Bandeja 1,01kg",
+          "preco": "R$ 134,02",
+          "busca": "carne"
+        },
+        {
+          "nome": "Carne Moída Bovina Congelada Chuletão 500g",
+          "preco": "R$ 8,89",
+          "busca": "carne"
+        },
+        {
+          "nome": "Charque Traseiro Vilheto - Carne Seca 500g",
+          "preco": "R$ 23,69",
+          "busca": "carne"
+        },
+        {
+          "nome": "Charque Traseiro Vilheto 500g",
+          "preco": "R$ 25,99",
+          "busca": "carne"
+        },
+        {
+          "nome": "Coxão Mole Bovino em Bifes 500g",
+          "preco": "R$ 26,40",
+          "busca": "carne"
+        },
+        {
+          "nome": "Contrafilé Bovino Resfriado Peça 4kg",
+          "preco": "R$ 211,96",
+          "busca": "carne"
+        },
+        {
+          "nome": "Costela Bovina Congelada em Tiras Bassi Sadia 1,8kg",
+          "preco": "R$ 134,82",
+          "busca": "carne"
+        },
+        {
+          "nome": "Costela Bovina Minga Congelada Bandeja 1kg",
+          "preco": "R$ 29,38",
+          "busca": "carne"
+        },
+        {
+          "nome": "Contrafilé Bovino em Bifes Resfriado Bandeja 400g",
+          "preco": "R$ 23,20",
+          "busca": "carne"
+        },
+        {
+          "nome": "Acém Bovino Resfriado Pedaço 1kg",
+          "preco": "R$ 40,39",
+          "busca": "carne"
+        },
+        {
+          "nome": "Alcatra com Maminha Bovina Resfriado Peça 7kg",
+          "preco": "R$ 384,93",
+          "busca": "carne"
+        },
+        {
+          "nome": "Frango à Passarinho Congelado Aurora IQF 3kg",
+          "preco": "R$ 35,90",
+          "busca": "frango"
+        },
+        {
+          "nome": "Frango Inteiro Congelado 3kg",
+          "preco": "R$ 29,97",
+          "busca": "frango"
+        },
+        {
+          "nome": "Frango a Passarinho Congelado Lar 1Kg",
+          "preco": "R$ 11,90",
+          "busca": "frango"
+        },
+        {
+          "nome": "Frango a Passarinho Temperado Lar 700g",
+          "preco": "R$ 8,90",
+          "busca": "frango"
+        },
+        {
+          "nome": "Frango à Passarinho Congelado Sadia Zip 1kg",
+          "preco": "R$ 13,90",
+          "busca": "frango"
+        },
+        {
+          "nome": "Frango à Passarinho Congelado Aurora 1kg",
+          "preco": "R$ 14,90",
+          "busca": "frango"
+        },
+        {
+          "nome": "Frango Desfiado Temperado Cozido Sadia 400G",
+          "preco": "R$ 19,90",
+          "busca": "frango"
+        },
+        {
+          "nome": "Frango inteiro caipira Nhô Bento Seara 2,2kg",
+          "preco": "R$ 37,38",
+          "busca": "frango"
+        },
+        {
+          "nome": "Frango Inteiro com Miúdos Seara 2,6kg",
+          "preco": "R$ 28,57",
+          "busca": "frango"
+        },
+        {
+          "nome": "Petisco de Frango Congelado Temperado Frango de Padaria Seara 1kg",
+          "preco": "R$ 14,90",
+          "busca": "frango"
+        },
+        {
+          "nome": "Espeto Coração de Frango Congelado TC 600g",
+          "preco": "R$ 38,90",
+          "busca": "frango"
+        },
+        {
+          "nome": "Filé de Peito de Frango Congelado Lar 1Kg",
+          "preco": "R$ 19,90",
+          "busca": "frango"
+        },
+        {
+          "nome": "Peito de Frango com Osso Congelado 1,5kg",
+          "preco": "R$ 17,99",
+          "busca": "frango"
+        },
+        {
+          "nome": "Filé de Peito de Frango Congelado Sadia Zip 1kg",
+          "preco": "R$ 19,90",
+          "busca": "frango"
+        },
+        {
+          "nome": "Asa de Frango Congelada 1kg",
+          "preco": "R$ 16,15",
+          "busca": "frango"
+        },
+        {
+          "nome": "Coxa com Sobrecoxa de Frango Congelado 500g",
+          "preco": "R$ 4,25",
+          "busca": "frango"
+        },
+        {
+          "nome": "Steak frango recheado Perdigão 100g",
+          "preco": "R$ 4,49",
+          "busca": "frango"
+        },
+        {
+          "nome": "Coxa e Sobrecoxa de Frango à Passarinho Congelada Sadia Zip 1kg",
+          "preco": "R$ 18,90",
+          "busca": "frango"
+        },
+        {
+          "nome": "Frango Inteiro Resfriado 2,8kg",
+          "preco": "R$ 30,77",
+          "busca": "frango"
+        },
+        {
+          "nome": "Steak de Frango Sadia 100g",
+          "preco": "R$ 1,99",
+          "busca": "frango"
+        },
+        {
+          "nome": "Costela Suína salgada 400g",
+          "preco": "R$ 13,16",
+          "busca": "costela"
+        },
+        {
+          "nome": "Costela Suína Salgada Vog 500g",
+          "preco": "R$ 14,60",
+          "busca": "costela"
+        },
+        {
+          "nome": "Costela Bovina Janela Pedaço 6kg",
+          "preco": "R$ 224,94",
+          "busca": "costela"
+        },
+        {
+          "nome": "Costela Suína Congelada Aurora Kg",
+          "preco": "R$ 32,90",
+          "busca": "costela"
+        },
+        {
+          "nome": "Costela Barbecue Seara Gourmet 1kg",
+          "preco": "R$ 72,49",
+          "busca": "costela"
+        },
+        {
+          "nome": "Costela Bovina Congelada Janela 6,5kg",
+          "preco": "R$ 194,94",
+          "busca": "costela"
+        },
+        {
+          "nome": "Costela de Tiras Bovina Congelada 500g",
+          "preco": "R$ 15,00",
+          "busca": "costela"
+        },
+        {
+          "nome": "Costela Suína Sabor Molho Barbecue Aurora 900g",
+          "preco": "R$ 52,89",
+          "busca": "costela"
+        },
+        {
+          "nome": "Costela Bovina Minga Congelada 6kg",
+          "preco": "R$ 155,94",
+          "busca": "costela"
+        },
+        {
+          "nome": "Hambúrguer Bovino de Costela Maturatta Congelado 180g",
+          "preco": "R$ 5,99",
+          "busca": "costela"
+        },
+        {
+          "nome": "Hambúrguer Bovino com Costela Aurora Premium Congelado 150g",
+          "preco": "R$ 7,39",
+          "busca": "costela"
+        },
+        {
+          "nome": "Macarrão Instantâneo Sabor Costela com Molho Churrasco Cup Noodles Nissin 68g",
+          "preco": "R$ 5,99",
+          "busca": "costela"
+        },
+        {
+          "nome": "Entrecote Filé de Costela Bovino Resfriado Montana Na Brasa Steakhouse peça 1,2kg",
+          "preco": "R$ 76,79",
+          "busca": "costela"
+        },
+        {
+          "nome": "Costelinha Suína Resfriado 500g",
+          "preco": "R$ 13,00",
+          "busca": "costela"
+        },
+        {
+          "nome": "Molho Barbecue Original Heinz 397g",
+          "preco": "R$ 25,90",
+          "busca": "costela"
+        },
+        {
+          "nome": "Fraldinha Bovina Resfriado Peça 1,5kg",
+          "preco": "R$ 74,99",
+          "busca": "costela"
+        },
+        {
+          "nome": "Paella Congelado Costa Sul 300g",
+          "preco": "R$ 23,90",
+          "busca": "costela"
+        },
+        {
+          "nome": "Steak de Peixe Congelado Costa Sul 90g",
+          "preco": "R$ 2,49",
+          "busca": "costela"
+        },
+        {
+          "nome": "Contra Filé Bovino em Bifes Resfriado Bandeja 400g",
+          "preco": "R$ 21,20",
+          "busca": "contrafilé"
+        },
+        {
+          "nome": "Chuleta Bovina 500g",
+          "preco": "R$ 20,00",
+          "busca": "contrafilé"
+        },
+        {
+          "nome": "Capa de Filé Bovino 1,8kg",
+          "preco": "R$ 70,18",
+          "busca": "contrafilé"
+        },
+        {
+          "nome": "Bife Ancho Bovino Steak Bassi Sadia 320g",
+          "preco": "R$ 15,99",
+          "busca": "contrafilé"
+        },
+        {
+          "nome": "Filé de Tilápia Congelado Lar 5kg",
+          "preco": "R$ 189,99",
+          "busca": "contrafilé"
+        },
+        {
+          "nome": "Alcatra com Maminha Bovina em Bifes Resfriado Bandeja 400g",
+          "preco": "R$ 24,20",
+          "busca": "alcatra"
+        },
+        {
+          "nome": "Miolo da Alcatra Bovina Resfriado 5kg",
+          "preco": "R$ 284,95",
+          "busca": "alcatra"
+        },
+        {
+          "nome": "Miolo da Alcatra Bovina Resfriado em Bifes bandeja 400g",
+          "preco": "R$ 25,08",
+          "busca": "alcatra"
+        },
+        {
+          "nome": "Conhaque de Alcatrão São João da Barra 900ml",
+          "preco": "R$ 25,90",
+          "busca": "alcatra"
+        },
+        {
+          "nome": "Baby Beef Bovino Resfriado Montana Na Brasa Steakhouse peça 1,2kg",
+          "preco": "R$ 76,79",
+          "busca": "alcatra"
+        },
+        {
+          "nome": "Aranha Bovina Peça 1,8kg",
+          "preco": "R$ 71,98",
+          "busca": "alcatra"
+        },
+        {
+          "nome": "Fraldinha bovina Resfriada Bassi Sadia Peça 800g",
+          "preco": "R$ 75,90",
+          "busca": "alcatra"
+        },
+        {
+          "nome": "Maminha Bovina 1,8kg",
+          "preco": "R$ 102,58",
+          "busca": "alcatra"
+        },
+        {
+          "nome": "Alcaparra Cepêra 65g",
+          "preco": "R$ 11,59",
+          "busca": "alcatra"
+        },
+        {
+          "nome": "Alcaparra Campo Belo 100g",
+          "preco": "R$ 8,49",
+          "busca": "alcatra"
+        },
+        {
+          "nome": "Alcatra Suína Temperada Pamplona",
+          "preco": "R$ 31,99",
+          "busca": "alcatra"
+        },
+        {
+          "nome": "Picanha Bovina 1,6kg",
+          "preco": "R$ 111,98",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Picanha Bovina Fatiada 1,2kg",
+          "preco": "R$ 64,79",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Picanha Suína Congelada Frimesa Kg",
+          "preco": "R$ 33,50",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Picanha Congelada Bassi Sadia 0,9Kg",
+          "preco": "R$ 116,99",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Picanha bovina Resfriada Bassi Sadia peça 1,1kg",
+          "preco": "R$ 142,99",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Picanha Suína Resfriada Pamplona temperada 1,1kg",
+          "preco": "R$ 36,29",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Picanha Bovina Resfriada Montana Na Brasa Steakhouse peça 1,5kg",
+          "preco": "R$ 149,98",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Hot hit picanha Seara - 145g",
+          "preco": "R$ 7,20",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Batata Lisa Lays Sabor Picanha - 62g",
+          "preco": "R$ 10,89",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Hambúrguer Bovino Sabor Picanha Brasa Burguers 672g",
+          "preco": "R$ 15,90",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Hambúrguer Bovino de Picanha Maturatta Congelado 180g",
+          "preco": "R$ 5,99",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Hambúrguer Misto Sabor Picanha Brasa Burguers 90g 36 Unidades",
+          "preco": "R$ 69,99",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Hambúrguer Misto Sabor Picanha Brasa Burguers 56g 36 Unidades",
+          "preco": "R$ 43,59",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Hambúrguer de Carne Bovina com Picanha Bassi Sadia 360g 2 Unidades",
+          "preco": "R$ 21,99",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Linguiça Toscana de Picanha Suína Perdigão Na Brasa Congelada 600g",
+          "preco": "R$ 21,95",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Kit Lays Clássica 115g e Lays Picanha 62g - Snacks Irresistíveis para Petiscar!",
+          "preco": "R$ 20,99",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Macarrão Instantâneo Lámen Picanha Cremoso Renata 88g",
+          "preco": "R$ 1,69",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Hot Pocket X-Picanha Sadia 145g",
+          "preco": "R$ 9,99",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Salgadinho Bacon Elma Chips Pingo Douro 160G",
+          "preco": "R$ 11,89",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Vinho Tinto Suave Cabernet Franc Saint Germain 750ml",
+          "preco": "R$ 25,90",
+          "busca": "picanha"
+        },
+        {
+          "nome": "Linguiça Paio Sadia 370g",
+          "preco": "R$ 12,99",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Calabresa Brasa 400g",
+          "preco": "R$ 9,09",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Calabresa Sadia 1kg",
+          "preco": "R$ 26,39",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Paio Aurora Pacote 2,5kg",
+          "preco": "R$ 76,25",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Sabor de Bragança 1kg",
+          "preco": "R$ 27,99",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Suína Congelada Seara - 5kg",
+          "preco": "R$ 79,45",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça defumada reta Seara 2,5kg",
+          "preco": "R$ 62,23",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Suína Congelada Nobre 700g",
+          "preco": "R$ 14,90",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Paio Defumada Pamplona 350g",
+          "preco": "R$ 10,89",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Suína Congelada Nobre 5kg",
+          "preco": "R$ 87,95",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Tipo Calabresa Seara 400g",
+          "preco": "R$ 16,89",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Calabresa Perdigão 1kg",
+          "preco": "R$ 28,90",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Toscana Na Brasa Perdigão 5Kg",
+          "preco": "R$ 119,50",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça fininha defumada Seara - 215g",
+          "preco": "R$ 6,79",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Calabresa Frimesinha 500g",
+          "preco": "R$ 16,19",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Fininha Defumada Aurora 220g",
+          "preco": "R$ 8,19",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Toscana Congelada Frimesa 600g",
+          "preco": "R$ 15,90",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Tipo Calabresa Sadia 400g",
+          "preco": "R$ 14,29",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Calabresa Perdigão 400g",
+          "preco": "R$ 12,99",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Linguiça Toscana Congelada Aurora 700g",
+          "preco": "R$ 18,99",
+          "busca": "linguiça"
+        },
+        {
+          "nome": "Filé de Peixe Polaca do Alasca Congelado Costa Sul 500g",
+          "preco": "R$ 23,99",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Filé de Merluza Congelado Karams 800g",
+          "preco": "R$ 28,99",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Peixe Salgado Saithe 1,5kg",
+          "preco": "R$ 119,85",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Peixe Congelado Manjuba Costa Sul 500g",
+          "preco": "R$ 15,90",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Peixe Congelado Sardinha Espalmado Inteiro Oceani 800g",
+          "preco": "R$ 18,90",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Peixe Congelado Sardinha Eviscerada Oceani 800g",
+          "preco": "R$ 14,90",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Peixe Congelado Pescada Espalmada Costa Sul 800g",
+          "preco": "R$ 28,90",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Peixe Tipo Bacalhau Zarbo Peça 1,5kg",
+          "preco": "R$ 119,85",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Peixe Congelado Filé de Polaca Oceani 800g",
+          "preco": "R$ 28,90",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Filé de Peixe Panga Congelado Costa Sul 500g",
+          "preco": "R$ 19,50",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Cação em Postas Karams Mar 800g",
+          "preco": "R$ 27,50",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Postas de Tilápia Congelada Aurora 800g",
+          "preco": "R$ 23,50",
+          "busca": "peixe"
+        },
+        {
+          "nome": "File de Merluza Congelado Costa Sul 500g",
+          "preco": "R$ 25,90",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Filé de Merluza Congelado Oceani 800g",
+          "preco": "R$ 31,90",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Filé de Tilápia Congelado Canção 800g",
+          "preco": "R$ 36,90",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Bacalhau do Porto Gadus Morhua 600g",
+          "preco": "R$ 202,85",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Alimento para Gatos Sabor Peixe Kitekat 70g",
+          "preco": "R$ 1,99",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Alimento Para Gatos Castrados Sabor Peixe Whiskas 85g",
+          "preco": "R$ 2,49",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Filé de Peixe Congelado Polaca Karams - 500g",
+          "preco": "R$ 16,90",
+          "busca": "peixe"
+        },
+        {
+          "nome": "Pernil Suíno Com Osso Resfriado 500g",
+          "preco": "R$ 7,50",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Pernil Suíno Sem Osso Resfriado 500g",
+          "preco": "R$ 9,00",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Pernil de Cordeiro Congelado 2,48kg",
+          "preco": "R$ 185,75",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Pernil Suíno Temperado s/ Osso Nobre 1.8kg (Aprox.)",
+          "preco": "R$ 61,02",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Pernil Suíno s/osso Resfriado Pamplona Temperado 900g",
+          "preco": "R$ 26,09",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Pernil Sem Osso Temperado Seara 1.7kg (Aprox.)",
+          "preco": "R$ 50,98",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Linguiça de Pernil Na Brasa Perdigão 700g",
+          "preco": "R$ 19,99",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Linguiça de Pernil Congelada Sabor de Bragança com Pimenta 1kg",
+          "preco": "R$ 27,99",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Linguiça de Pernil Congelada Sabor de Bragança com Bacon 1kg",
+          "preco": "R$ 27,99",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Linguiça de Pernil Congelada Sabor de Bragança com Azeitona 1kg",
+          "preco": "R$ 27,99",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Linguiça toscana Seara - 600g",
+          "preco": "R$ 14,90",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Jerked suíno Seara 400g",
+          "preco": "R$ 15,29",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Mel Silvestre Nosso Mel 220g",
+          "preco": "R$ 14,29",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Mel Silvestre Melbras 560g",
+          "preco": "R$ 29,90",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Luva Danny Vinil Peq",
+          "preco": "R$ 21,90",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Pernil Suíno salgado 400g",
+          "preco": "R$ 11,56",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Pernil Suíno Sadia 4.1kg (Aprox.)",
+          "preco": "R$ 77,86",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Pernil Suíno com Osso Aurora 4.8kg (Aprox.)",
+          "preco": "R$ 91,15",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Pernil Suino c/ Osso e c/ Pele Aurora 4.8 kg (Aprox.)",
+          "preco": "R$ 91,15",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Pernil Temperado c/ Osso Aurora 4.1kg (Aprox.)",
+          "preco": "R$ 106,56",
+          "busca": "pernil"
+        },
+        {
+          "nome": "Acém Bovino Resfriado Peça 12kg",
+          "preco": "R$ 443,88",
+          "busca": "acém"
+        },
+        {
+          "nome": "Acelga Unidade",
+          "preco": "R$ 5,99",
+          "busca": "acém"
+        },
+        {
+          "nome": "Carne Moída Bovina resfriada do Chef Acém 500g",
+          "preco": "R$ 19,90",
+          "busca": "acém"
+        },
+        {
+          "nome": "Short Ribs Bovino Bassi Sadia 700g",
+          "preco": "R$ 20,98",
+          "busca": "acém"
+        }
+      ]
+    }
+  ],
+  "produtos": [
+    {
+      "nome": "Carne moída congelada Friboi 500g",
+      "preco": "R$ 14,99",
+      "busca": "carne"
+    },
+    {
+      "nome": "Carne Suína Salgada Vog 500g",
+      "preco": "R$ 14,80",
+      "busca": "carne"
+    },
+    {
+      "nome": "Carne Moída Bovina Congelada Brasa 500g",
+      "preco": "R$ 16,90",
+      "busca": "carne"
+    },
+    {
+      "nome": "Carne Moída Bovina Congelada Chuletão 1kg",
+      "preco": "R$ 19,90",
+      "busca": "carne"
+    },
+    {
+      "nome": "Carne Bovina Resfriada Rabo Bandeja 600g",
+      "preco": "R$ 26,21",
+      "busca": "carne"
+    },
+    {
+      "nome": "Carne Suína Moída Congelada Pamplona 500g",
+      "preco": "R$ 9,99",
+      "busca": "carne"
+    },
+    {
+      "nome": "Carne Bovina Resfriada Fígado fatiado Bandeja 400g",
+      "preco": "R$ 8,16",
+      "busca": "carne"
+    },
+    {
+      "nome": "Carne Bovina Resfriada Bucho em Tiras Bandeja 400g",
+      "preco": "R$ 10,56",
+      "busca": "carne"
+    },
+    {
+      "nome": "Carne Bovina Resfriada Mocotó Fatiado Bandeja 400g",
+      "preco": "R$ 6,72",
+      "busca": "carne"
+    },
+    {
+      "nome": "Carne Bovina Resfriada File Mignon Pedaço Bandeja 1,01kg",
+      "preco": "R$ 134,02",
+      "busca": "carne"
+    },
+    {
+      "nome": "Carne Moída Bovina Congelada Chuletão 500g",
+      "preco": "R$ 8,89",
+      "busca": "carne"
+    },
+    {
+      "nome": "Charque Traseiro Vilheto - Carne Seca 500g",
+      "preco": "R$ 23,69",
+      "busca": "carne"
+    },
+    {
+      "nome": "Charque Traseiro Vilheto 500g",
+      "preco": "R$ 25,99",
+      "busca": "carne"
+    },
+    {
+      "nome": "Coxão Mole Bovino em Bifes 500g",
+      "preco": "R$ 26,40",
+      "busca": "carne"
+    },
+    {
+      "nome": "Contrafilé Bovino Resfriado Peça 4kg",
+      "preco": "R$ 211,96",
+      "busca": "carne"
+    },
+    {
+      "nome": "Costela Bovina Congelada em Tiras Bassi Sadia 1,8kg",
+      "preco": "R$ 134,82",
+      "busca": "carne"
+    },
+    {
+      "nome": "Costela Bovina Minga Congelada Bandeja 1kg",
+      "preco": "R$ 29,38",
+      "busca": "carne"
+    },
+    {
+      "nome": "Contrafilé Bovino em Bifes Resfriado Bandeja 400g",
+      "preco": "R$ 23,20",
+      "busca": "carne"
+    },
+    {
+      "nome": "Acém Bovino Resfriado Pedaço 1kg",
+      "preco": "R$ 40,39",
+      "busca": "carne"
+    },
+    {
+      "nome": "Alcatra com Maminha Bovina Resfriado Peça 7kg",
+      "preco": "R$ 384,93",
+      "busca": "carne"
+    },
+    {
+      "nome": "Frango à Passarinho Congelado Aurora IQF 3kg",
+      "preco": "R$ 35,90",
+      "busca": "frango"
+    },
+    {
+      "nome": "Frango Inteiro Congelado 3kg",
+      "preco": "R$ 29,97",
+      "busca": "frango"
+    },
+    {
+      "nome": "Frango a Passarinho Congelado Lar 1Kg",
+      "preco": "R$ 11,90",
+      "busca": "frango"
+    },
+    {
+      "nome": "Frango a Passarinho Temperado Lar 700g",
+      "preco": "R$ 8,90",
+      "busca": "frango"
+    },
+    {
+      "nome": "Frango à Passarinho Congelado Sadia Zip 1kg",
+      "preco": "R$ 13,90",
+      "busca": "frango"
+    },
+    {
+      "nome": "Frango à Passarinho Congelado Aurora 1kg",
+      "preco": "R$ 14,90",
+      "busca": "frango"
+    },
+    {
+      "nome": "Frango Desfiado Temperado Cozido Sadia 400G",
+      "preco": "R$ 19,90",
+      "busca": "frango"
+    },
+    {
+      "nome": "Frango inteiro caipira Nhô Bento Seara 2,2kg",
+      "preco": "R$ 37,38",
+      "busca": "frango"
+    },
+    {
+      "nome": "Frango Inteiro com Miúdos Seara 2,6kg",
+      "preco": "R$ 28,57",
+      "busca": "frango"
+    },
+    {
+      "nome": "Petisco de Frango Congelado Temperado Frango de Padaria Seara 1kg",
+      "preco": "R$ 14,90",
+      "busca": "frango"
+    },
+    {
+      "nome": "Espeto Coração de Frango Congelado TC 600g",
+      "preco": "R$ 38,90",
+      "busca": "frango"
+    },
+    {
+      "nome": "Filé de Peito de Frango Congelado Lar 1Kg",
+      "preco": "R$ 19,90",
+      "busca": "frango"
+    },
+    {
+      "nome": "Peito de Frango com Osso Congelado 1,5kg",
+      "preco": "R$ 17,99",
+      "busca": "frango"
+    },
+    {
+      "nome": "Filé de Peito de Frango Congelado Sadia Zip 1kg",
+      "preco": "R$ 19,90",
+      "busca": "frango"
+    },
+    {
+      "nome": "Asa de Frango Congelada 1kg",
+      "preco": "R$ 16,15",
+      "busca": "frango"
+    },
+    {
+      "nome": "Coxa com Sobrecoxa de Frango Congelado 500g",
+      "preco": "R$ 4,25",
+      "busca": "frango"
+    },
+    {
+      "nome": "Steak frango recheado Perdigão 100g",
+      "preco": "R$ 4,49",
+      "busca": "frango"
+    },
+    {
+      "nome": "Coxa e Sobrecoxa de Frango à Passarinho Congelada Sadia Zip 1kg",
+      "preco": "R$ 18,90",
+      "busca": "frango"
+    },
+    {
+      "nome": "Frango Inteiro Resfriado 2,8kg",
+      "preco": "R$ 30,77",
+      "busca": "frango"
+    },
+    {
+      "nome": "Steak de Frango Sadia 100g",
+      "preco": "R$ 1,99",
+      "busca": "frango"
+    },
+    {
+      "nome": "Costela Suína salgada 400g",
+      "preco": "R$ 13,16",
+      "busca": "costela"
+    },
+    {
+      "nome": "Costela Suína Salgada Vog 500g",
+      "preco": "R$ 14,60",
+      "busca": "costela"
+    },
+    {
+      "nome": "Costela Bovina Janela Pedaço 6kg",
+      "preco": "R$ 224,94",
+      "busca": "costela"
+    },
+    {
+      "nome": "Costela Suína Congelada Aurora Kg",
+      "preco": "R$ 32,90",
+      "busca": "costela"
+    },
+    {
+      "nome": "Costela Barbecue Seara Gourmet 1kg",
+      "preco": "R$ 72,49",
+      "busca": "costela"
+    },
+    {
+      "nome": "Costela Bovina Congelada Janela 6,5kg",
+      "preco": "R$ 194,94",
+      "busca": "costela"
+    },
+    {
+      "nome": "Costela de Tiras Bovina Congelada 500g",
+      "preco": "R$ 15,00",
+      "busca": "costela"
+    },
+    {
+      "nome": "Costela Suína Sabor Molho Barbecue Aurora 900g",
+      "preco": "R$ 52,89",
+      "busca": "costela"
+    },
+    {
+      "nome": "Costela Bovina Minga Congelada 6kg",
+      "preco": "R$ 155,94",
+      "busca": "costela"
+    },
+    {
+      "nome": "Hambúrguer Bovino de Costela Maturatta Congelado 180g",
+      "preco": "R$ 5,99",
+      "busca": "costela"
+    },
+    {
+      "nome": "Hambúrguer Bovino com Costela Aurora Premium Congelado 150g",
+      "preco": "R$ 7,39",
+      "busca": "costela"
+    },
+    {
+      "nome": "Macarrão Instantâneo Sabor Costela com Molho Churrasco Cup Noodles Nissin 68g",
+      "preco": "R$ 5,99",
+      "busca": "costela"
+    },
+    {
+      "nome": "Entrecote Filé de Costela Bovino Resfriado Montana Na Brasa Steakhouse peça 1,2kg",
+      "preco": "R$ 76,79",
+      "busca": "costela"
+    },
+    {
+      "nome": "Costelinha Suína Resfriado 500g",
+      "preco": "R$ 13,00",
+      "busca": "costela"
+    },
+    {
+      "nome": "Molho Barbecue Original Heinz 397g",
+      "preco": "R$ 25,90",
+      "busca": "costela"
+    },
+    {
+      "nome": "Fraldinha Bovina Resfriado Peça 1,5kg",
+      "preco": "R$ 74,99",
+      "busca": "costela"
+    },
+    {
+      "nome": "Paella Congelado Costa Sul 300g",
+      "preco": "R$ 23,90",
+      "busca": "costela"
+    },
+    {
+      "nome": "Steak de Peixe Congelado Costa Sul 90g",
+      "preco": "R$ 2,49",
+      "busca": "costela"
+    },
+    {
+      "nome": "Contra Filé Bovino em Bifes Resfriado Bandeja 400g",
+      "preco": "R$ 21,20",
+      "busca": "contrafilé"
+    },
+    {
+      "nome": "Chuleta Bovina 500g",
+      "preco": "R$ 20,00",
+      "busca": "contrafilé"
+    },
+    {
+      "nome": "Capa de Filé Bovino 1,8kg",
+      "preco": "R$ 70,18",
+      "busca": "contrafilé"
+    },
+    {
+      "nome": "Bife Ancho Bovino Steak Bassi Sadia 320g",
+      "preco": "R$ 15,99",
+      "busca": "contrafilé"
+    },
+    {
+      "nome": "Filé de Tilápia Congelado Lar 5kg",
+      "preco": "R$ 189,99",
+      "busca": "contrafilé"
+    },
+    {
+      "nome": "Alcatra com Maminha Bovina em Bifes Resfriado Bandeja 400g",
+      "preco": "R$ 24,20",
+      "busca": "alcatra"
+    },
+    {
+      "nome": "Miolo da Alcatra Bovina Resfriado 5kg",
+      "preco": "R$ 284,95",
+      "busca": "alcatra"
+    },
+    {
+      "nome": "Miolo da Alcatra Bovina Resfriado em Bifes bandeja 400g",
+      "preco": "R$ 25,08",
+      "busca": "alcatra"
+    },
+    {
+      "nome": "Conhaque de Alcatrão São João da Barra 900ml",
+      "preco": "R$ 25,90",
+      "busca": "alcatra"
+    },
+    {
+      "nome": "Baby Beef Bovino Resfriado Montana Na Brasa Steakhouse peça 1,2kg",
+      "preco": "R$ 76,79",
+      "busca": "alcatra"
+    },
+    {
+      "nome": "Aranha Bovina Peça 1,8kg",
+      "preco": "R$ 71,98",
+      "busca": "alcatra"
+    },
+    {
+      "nome": "Fraldinha bovina Resfriada Bassi Sadia Peça 800g",
+      "preco": "R$ 75,90",
+      "busca": "alcatra"
+    },
+    {
+      "nome": "Maminha Bovina 1,8kg",
+      "preco": "R$ 102,58",
+      "busca": "alcatra"
+    },
+    {
+      "nome": "Alcaparra Cepêra 65g",
+      "preco": "R$ 11,59",
+      "busca": "alcatra"
+    },
+    {
+      "nome": "Alcaparra Campo Belo 100g",
+      "preco": "R$ 8,49",
+      "busca": "alcatra"
+    },
+    {
+      "nome": "Alcatra Suína Temperada Pamplona",
+      "preco": "R$ 31,99",
+      "busca": "alcatra"
+    },
+    {
+      "nome": "Picanha Bovina 1,6kg",
+      "preco": "R$ 111,98",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Picanha Bovina Fatiada 1,2kg",
+      "preco": "R$ 64,79",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Picanha Suína Congelada Frimesa Kg",
+      "preco": "R$ 33,50",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Picanha Congelada Bassi Sadia 0,9Kg",
+      "preco": "R$ 116,99",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Picanha bovina Resfriada Bassi Sadia peça 1,1kg",
+      "preco": "R$ 142,99",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Picanha Suína Resfriada Pamplona temperada 1,1kg",
+      "preco": "R$ 36,29",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Picanha Bovina Resfriada Montana Na Brasa Steakhouse peça 1,5kg",
+      "preco": "R$ 149,98",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Hot hit picanha Seara - 145g",
+      "preco": "R$ 7,20",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Batata Lisa Lays Sabor Picanha - 62g",
+      "preco": "R$ 10,89",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Hambúrguer Bovino Sabor Picanha Brasa Burguers 672g",
+      "preco": "R$ 15,90",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Hambúrguer Bovino de Picanha Maturatta Congelado 180g",
+      "preco": "R$ 5,99",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Hambúrguer Misto Sabor Picanha Brasa Burguers 90g 36 Unidades",
+      "preco": "R$ 69,99",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Hambúrguer Misto Sabor Picanha Brasa Burguers 56g 36 Unidades",
+      "preco": "R$ 43,59",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Hambúrguer de Carne Bovina com Picanha Bassi Sadia 360g 2 Unidades",
+      "preco": "R$ 21,99",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Linguiça Toscana de Picanha Suína Perdigão Na Brasa Congelada 600g",
+      "preco": "R$ 21,95",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Kit Lays Clássica 115g e Lays Picanha 62g - Snacks Irresistíveis para Petiscar!",
+      "preco": "R$ 20,99",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Macarrão Instantâneo Lámen Picanha Cremoso Renata 88g",
+      "preco": "R$ 1,69",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Hot Pocket X-Picanha Sadia 145g",
+      "preco": "R$ 9,99",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Salgadinho Bacon Elma Chips Pingo Douro 160G",
+      "preco": "R$ 11,89",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Vinho Tinto Suave Cabernet Franc Saint Germain 750ml",
+      "preco": "R$ 25,90",
+      "busca": "picanha"
+    },
+    {
+      "nome": "Linguiça Paio Sadia 370g",
+      "preco": "R$ 12,99",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Calabresa Brasa 400g",
+      "preco": "R$ 9,09",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Calabresa Sadia 1kg",
+      "preco": "R$ 26,39",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Paio Aurora Pacote 2,5kg",
+      "preco": "R$ 76,25",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Sabor de Bragança 1kg",
+      "preco": "R$ 27,99",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Suína Congelada Seara - 5kg",
+      "preco": "R$ 79,45",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça defumada reta Seara 2,5kg",
+      "preco": "R$ 62,23",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Suína Congelada Nobre 700g",
+      "preco": "R$ 14,90",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Paio Defumada Pamplona 350g",
+      "preco": "R$ 10,89",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Suína Congelada Nobre 5kg",
+      "preco": "R$ 87,95",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Tipo Calabresa Seara 400g",
+      "preco": "R$ 16,89",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Calabresa Perdigão 1kg",
+      "preco": "R$ 28,90",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Toscana Na Brasa Perdigão 5Kg",
+      "preco": "R$ 119,50",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça fininha defumada Seara - 215g",
+      "preco": "R$ 6,79",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Calabresa Frimesinha 500g",
+      "preco": "R$ 16,19",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Fininha Defumada Aurora 220g",
+      "preco": "R$ 8,19",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Toscana Congelada Frimesa 600g",
+      "preco": "R$ 15,90",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Tipo Calabresa Sadia 400g",
+      "preco": "R$ 14,29",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Calabresa Perdigão 400g",
+      "preco": "R$ 12,99",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Linguiça Toscana Congelada Aurora 700g",
+      "preco": "R$ 18,99",
+      "busca": "linguiça"
+    },
+    {
+      "nome": "Filé de Peixe Polaca do Alasca Congelado Costa Sul 500g",
+      "preco": "R$ 23,99",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Filé de Merluza Congelado Karams 800g",
+      "preco": "R$ 28,99",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Peixe Salgado Saithe 1,5kg",
+      "preco": "R$ 119,85",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Peixe Congelado Manjuba Costa Sul 500g",
+      "preco": "R$ 15,90",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Peixe Congelado Sardinha Espalmado Inteiro Oceani 800g",
+      "preco": "R$ 18,90",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Peixe Congelado Sardinha Eviscerada Oceani 800g",
+      "preco": "R$ 14,90",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Peixe Congelado Pescada Espalmada Costa Sul 800g",
+      "preco": "R$ 28,90",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Peixe Tipo Bacalhau Zarbo Peça 1,5kg",
+      "preco": "R$ 119,85",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Peixe Congelado Filé de Polaca Oceani 800g",
+      "preco": "R$ 28,90",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Filé de Peixe Panga Congelado Costa Sul 500g",
+      "preco": "R$ 19,50",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Cação em Postas Karams Mar 800g",
+      "preco": "R$ 27,50",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Postas de Tilápia Congelada Aurora 800g",
+      "preco": "R$ 23,50",
+      "busca": "peixe"
+    },
+    {
+      "nome": "File de Merluza Congelado Costa Sul 500g",
+      "preco": "R$ 25,90",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Filé de Merluza Congelado Oceani 800g",
+      "preco": "R$ 31,90",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Filé de Tilápia Congelado Canção 800g",
+      "preco": "R$ 36,90",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Bacalhau do Porto Gadus Morhua 600g",
+      "preco": "R$ 202,85",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Alimento para Gatos Sabor Peixe Kitekat 70g",
+      "preco": "R$ 1,99",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Alimento Para Gatos Castrados Sabor Peixe Whiskas 85g",
+      "preco": "R$ 2,49",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Filé de Peixe Congelado Polaca Karams - 500g",
+      "preco": "R$ 16,90",
+      "busca": "peixe"
+    },
+    {
+      "nome": "Pernil Suíno Com Osso Resfriado 500g",
+      "preco": "R$ 7,50",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Pernil Suíno Sem Osso Resfriado 500g",
+      "preco": "R$ 9,00",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Pernil de Cordeiro Congelado 2,48kg",
+      "preco": "R$ 185,75",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Pernil Suíno Temperado s/ Osso Nobre 1.8kg (Aprox.)",
+      "preco": "R$ 61,02",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Pernil Suíno s/osso Resfriado Pamplona Temperado 900g",
+      "preco": "R$ 26,09",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Pernil Sem Osso Temperado Seara 1.7kg (Aprox.)",
+      "preco": "R$ 50,98",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Linguiça de Pernil Na Brasa Perdigão 700g",
+      "preco": "R$ 19,99",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Linguiça de Pernil Congelada Sabor de Bragança com Pimenta 1kg",
+      "preco": "R$ 27,99",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Linguiça de Pernil Congelada Sabor de Bragança com Bacon 1kg",
+      "preco": "R$ 27,99",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Linguiça de Pernil Congelada Sabor de Bragança com Azeitona 1kg",
+      "preco": "R$ 27,99",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Linguiça toscana Seara - 600g",
+      "preco": "R$ 14,90",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Jerked suíno Seara 400g",
+      "preco": "R$ 15,29",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Mel Silvestre Nosso Mel 220g",
+      "preco": "R$ 14,29",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Mel Silvestre Melbras 560g",
+      "preco": "R$ 29,90",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Luva Danny Vinil Peq",
+      "preco": "R$ 21,90",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Pernil Suíno salgado 400g",
+      "preco": "R$ 11,56",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Pernil Suíno Sadia 4.1kg (Aprox.)",
+      "preco": "R$ 77,86",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Pernil Suíno com Osso Aurora 4.8kg (Aprox.)",
+      "preco": "R$ 91,15",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Pernil Suino c/ Osso e c/ Pele Aurora 4.8 kg (Aprox.)",
+      "preco": "R$ 91,15",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Pernil Temperado c/ Osso Aurora 4.1kg (Aprox.)",
+      "preco": "R$ 106,56",
+      "busca": "pernil"
+    },
+    {
+      "nome": "Acém Bovino Resfriado Peça 12kg",
+      "preco": "R$ 443,88",
+      "busca": "acém"
+    },
+    {
+      "nome": "Acelga Unidade",
+      "preco": "R$ 5,99",
+      "busca": "acém"
+    },
+    {
+      "nome": "Carne Moída Bovina resfriada do Chef Acém 500g",
+      "preco": "R$ 19,90",
+      "busca": "acém"
+    },
+    {
+      "nome": "Short Ribs Bovino Bassi Sadia 700g",
+      "preco": "R$ 20,98",
+      "busca": "acém"
+    }
+  ]
+}
