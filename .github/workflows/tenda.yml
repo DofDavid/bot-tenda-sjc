@@ -1,58 +1,53 @@
-name: Tenda Acougue
-on:
-  workflow_dispatch:
-permissions:
-  contents: write
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Instalar Playwright
-        run: |
-          pip install playwright
-          playwright install chromium --with-deps
-      - name: Buscar açougue
-        run: |
-          python3 - << 'PY'
-          from playwright.sync_api import sync_playwright
-          import re, json, urllib.parse
-          buscas = ["carne", "frango", "costela", "contrafilé", "alcatra", "picanha", "linguiça", "peixe", "pernil", "acém"]
-          produtos = []
-          vistos = set()
-          with sync_playwright() as p:
-              b = p.chromium.launch(headless=True)
-              pg = b.new_page()
-              for termo in buscas:
-                  url = f"https://www.tendaatacado.com.br/busca?q={urllib.parse.quote(termo)}"
-                  try:
-                      pg.goto(url, timeout=60000)
-                      pg.wait_for_timeout(6000)
-                      txt = pg.inner_text("body")
-                      # cada produto aparece como: NOME \n Vendido por: Tenda \n R$ XX,XX
-                      blocos = re.split(r"Adicionar", txt)
-                      for bl in blocos:
-                          m = re.search(r"([A-ZÀ-Ú][^\n]{5,90})\nVendido por: Tenda\s*\nR\$\s*([\d\.,]+)", bl)
-                          if m:
-                              nome = m.group(1).strip()
-                              preco = m.group(2).strip()
-                              if nome not in vistos and len(nome) > 5 and "R$" not in nome:
-                                  vistos.add(nome)
-                                  produtos.append({"nome": nome, "preco": f"R$ {preco}", "busca": termo})
-                  except Exception as e:
-                      print(f"ERRO {termo}: {e}")
-              b.close()
-          print(f"ACHOU {len(produtos)} produtos")
-          # salva no formato que seu app ja usa
-          out = {"pdfs": [{"titulo": f"Açougue Tenda - {len(produtos)} ofertas", "produtos": produtos}], "produtos": produtos}
-          open("ofertas.json","w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, indent=2))
-          open("debug.txt","w", encoding="utf-8").write(f"Total: {len(produtos)}\n" + "\n".join([f"{x['nome']} - {x['preco']}" for x in produtos[:100]]))
-          PY
-      - name: Salvar
-        run: |
-          git config user.name "bot"
-          git config user.email "bot@bot.com"
-          git add ofertas.json debug.txt
-          git commit -m "acougue" || echo "sem mudanca"
-          git pull --rebase
-          git push
+# robo_atacadao.py
+from playwright.sync_api import sync_playwright
+import json, time, re
+
+CEP = "12227-781"
+LOJA = "SJ Campos Shopping"
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True)
+    page = browser.new_page()
+    page.goto("https://www.atacadao.com.br", timeout=60000)
+
+    # 1. CEP
+    page.get_by_placeholder("CEP").fill(CEP)
+    page.keyboard.press("Enter")
+    time.sleep(3)
+
+    # 2. Escolher loja Vale Sul / SJ Campos Shopping
+    page.get_by_text(LOJA).first.click()
+    time.sleep(2)
+
+    # 3. Retirar na loja
+    page.get_by_text("Retirar na loja").first.click()
+    time.sleep(2)
+
+    # 4. Buscar 3 traços pra listar tudo
+    page.get_by_placeholder("Buscar").fill("---")
+    page.keyboard.press("Enter")
+    time.sleep(3)
+
+    # 5. Categoria carne, aves e peixes
+    page.get_by_text("Carne, Aves e Peixes").first.click()
+    time.sleep(3)
+
+    # 6. Rolar até carregar os 245
+    for _ in range(30):
+        page.mouse.wheel(0, 2000)
+        time.sleep(1)
+
+    # 7. Extrair
+    produtos = page.evaluate("""() => {
+        return [...document.querySelectorAll('[class*=product], [class*=card]')].map(el => {
+            const texto = el.innerText;
+            const preco = texto.match(/R\\$\\s[\\d.,]+/);
+            return { nome: texto.split('\\n')[0], preco: preco ? preco[0] : '' };
+        }).filter(p => p.preco);
+    }""")
+
+    with open("ofertas_atacadao.json", "w", encoding="utf-8") as f:
+        json.dump(produtos, f, ensure_ascii=False, indent=2)
+
+    print(f"Total: {len(produtos)} produtos salvos em ofertas_atacadao.json")
+    browser.close()
