@@ -1,0 +1,21 @@
+name: Atacadao
+"on": [workflow_dispatch]
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar dependencias
+        run: pip install playwright
+      - name: Instalar navegador
+        run: playwright install chromium --with-deps
+      - name: Rodar robo Atacadao
+        run: python robo_atacadao.py || python .github/workflows/robo_atacadao.py
+      - name: Salvar resultado
+        uses: actions/upload-artifact@v4
+        with:
+          name: ofertas-atacadao
+          path: ofertas_atacadao.json
